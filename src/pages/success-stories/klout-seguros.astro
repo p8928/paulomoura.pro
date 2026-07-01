@@ -50,10 +50,31 @@ const benefits = [
       window.addEventListener('resize', requestUpdate);
     };
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', activateContextSection, { once: true });
-    } else {
+    const activateChallengeSlide = () => {
+      const stack = document.querySelector('.success-story-challenge-stack');
+
+      if (!(stack instanceof HTMLElement)) return;
+
+      const update = () => {
+        const rect = stack.getBoundingClientRect();
+        const scrollable = Math.max(rect.height - window.innerHeight, 1);
+        const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+        stack.style.setProperty('--challenge-slide-x', `${(1 - progress) * 110}%`);
+        window.requestAnimationFrame(update);
+      };
+
+      update();
+    };
+
+    const activateSuccessStoryInteractions = () => {
       activateContextSection();
+      activateChallengeSlide();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', activateSuccessStoryInteractions, { once: true });
+    } else {
+      activateSuccessStoryInteractions();
     }
   </script>
 
@@ -231,72 +252,120 @@ const benefits = [
     </div>
   </div>
 
-  <section class="success-story-process" data-nav-surface="light" aria-label="Próxima etapa da história Klout Seguros">
-    <div class="success-story-process-shell">
-      <div class="success-story-process-copy">
-        <p>
-          Contextos como o da Klout sugerem uma direção de presença digital com proximidade em todas as etapas. A natureza das agências, mesmo aquelas que prometem personalização, contraria a prática por envolver muitas pessoas em múltiplos projetos cujos processos em si são distantes do cliente.
-        </p>
-        <p>
-          A Klout precisava ser lida, escutada e interpretada por quem tenha domínio de todos os fundamentos e disciplinas para redirecionar o branding, a comunicação e o framework tecnológico em conformidade com o digital moderno.
-        </p>
-        <p>
-          <strong>Desde o princípio foi uma questão de transpor os valores e as características que já faziam da Klout um sucesso, e os líderes estavam conscientes disso.</strong>
-        </p>
-
-        <div class="success-story-challenge">
-          <h2>Desafio</h2>
-          <p>
-            A consultoria sofisticada coloca o serviço da Klout em posição distinta de corretoras. A mesma distinção se aplica ao perfil do cliente: ticket médio elevado, acesso a hospitais, clínicas e laboratórios de primeira linha, e decisão mais calculada — o que passa muito pela transmissão de confiança.
-          </p>
-          <p>
-            Em curto prazo, fazer da presença digital uma validadora de confiabilidade é mais importante do que mirar a geração de tráfego orgânico porque as campanhas de anúncios já eram bem executadas pela equipe. Então a redução de CAC inicialmente partiria do aumento de eficiência dos links patrocinados.
-          </p>
-
-          <div class="success-story-validation-system" aria-label="Ciclo de validação da presença digital da Klout">
-            <div class="success-story-validation-board">
-              <svg viewBox="0 0 720 360" role="img" aria-labelledby="validation-system-title validation-system-desc">
-              <title id="validation-system-title">Ciclo de validação digital da Klout</title>
-              <desc id="validation-system-desc">O usuário clica no anúncio, pesquisa no Google, valida informações no Google Business Profile e confirma a decisão no site.</desc>
-              <defs>
-                <marker id="validation-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z"></path>
-                </marker>
-              </defs>
-              <path class="system-line" d="M188 90 H532 Q600 90 600 158"></path>
-              <path class="system-line" d="M600 202 Q600 270 532 270 H188 Q120 270 120 202"></path>
-              <path class="system-line system-line--muted" d="M120 158 Q120 122 144 104"></path>
-              <circle class="system-node" cx="120" cy="90" r="38"></circle>
-              <circle class="system-node" cx="600" cy="90" r="38"></circle>
-              <circle class="system-node" cx="600" cy="270" r="38"></circle>
-              <circle class="system-node" cx="120" cy="270" r="38"></circle>
-              <text x="120" y="96">01</text>
-              <text x="600" y="96">02</text>
-              <text x="600" y="276">03</text>
-              <text x="120" y="276">04</text>
-              </svg>
-              <aside class="success-story-validation-meta" aria-label="Resumo técnico do sistema de redução de CAC">
-                <span>Hipótese operacional</span>
-                <p>O ganho inicial de eficiência acontece quando cada clique pago leva a provas externas e a uma camada proprietária verificável.</p>
-                <dl>
-                  <div><dt>Entrada</dt><dd>Tráfego pago qualificado</dd></div>
-                  <div><dt>Filtro</dt><dd>Busca investigativa</dd></div>
-                  <div><dt>Validação</dt><dd>GBP + site institucional</dd></div>
-                  <div><dt>Efeito</dt><dd>Maior confiança antes do contato</dd></div>
-                </dl>
-              </aside>
+  <div class="success-story-process-vertical-stack" data-nav-surface="light">
+    <div class="success-story-process-base">
+        <section class="success-story-process" data-nav-surface="light" aria-label="Próxima etapa da história Klout Seguros">
+          <div class="success-story-process-shell">
+            <div class="success-story-process-copy">
+              <p>
+                Contextos como o da Klout sugerem uma direção de presença digital com proximidade em todas as etapas. A natureza das agências, mesmo aquelas que prometem personalização, contraria a prática por envolver muitas pessoas em múltiplos projetos cujos processos em si são distantes do cliente.
+              </p>
+              <p>
+                A Klout precisava ser lida, escutada e interpretada por quem tenha domínio de todos os fundamentos e disciplinas para redirecionar o branding, a comunicação e o framework tecnológico em conformidade com o digital moderno.
+              </p>
+              <p>
+                <strong>Desde o princípio foi uma questão de transpor os valores e as características que já faziam da Klout um sucesso, e os líderes estavam conscientes disso.</strong>
+              </p>
             </div>
-            <ol>
-              <li><span>01</span><strong>Anúncio Meta</strong><p>O usuário clica no anúncio da Klout no Facebook.</p></li>
-              <li><span>02</span><strong>Busca ativa</strong><p>O perfil mais desejado pesquisa no Google antes de entrar em contato.</p></li>
-              <li><span>03</span><strong>Google Business Profile</strong><p>CNPJ com SUSEP, endereço, telefone, site, descrição e avaliações confirmam consistência.</p></li>
-              <li><span>04</span><strong>Site</strong><p>A camada final organiza a validação para uma decisão segura.</p></li>
-            </ol>
           </div>
-        </div>
-      </div>
+        </section>
     </div>
-  </section>
+
+    <div class="success-story-challenge-layer">
+        <div class="success-story-challenge-stack" data-nav-surface="light">
+          <section class="success-story-challenge-pin" data-nav-surface="light" aria-labelledby="success-story-challenge-title">
+            <div class="success-story-challenge-shell">
+              <div class="success-story-challenge-copy">
+                <h2 id="success-story-challenge-title">Desafio</h2>
+                <p>
+                  A consultoria sofisticada coloca o serviço da Klout em posição distinta de corretoras. A mesma distinção se aplica ao perfil do cliente: ticket médio elevado, acesso a hospitais, clínicas e laboratórios de primeira linha, e decisão mais calculada — o que passa muito pela transmissão de confiança.
+                </p>
+                <p>
+                  Em curto prazo, fazer da presença digital uma validadora de confiabilidade é mais importante do que mirar a geração de tráfego orgânico porque as campanhas de anúncios já eram bem executadas pela equipe. Então a redução de CAC inicialmente partiria do aumento de eficiência dos links patrocinados.
+                </p>
+              </div>
+
+              <section class="success-story-cac-slide" aria-labelledby="success-story-cac-title">
+                <div class="success-story-cac-shell">
+                  <header class="success-story-cac-heading">
+                    <p>Sistema de validação</p>
+                    <h2 id="success-story-cac-title">Redução inicial de CAC</h2>
+                  </header>
+
+                  <div class="success-story-validation-system" aria-label="Ciclo de validação da presença digital da Klout">
+                  <div class="success-story-validation-board">
+                    <svg viewBox="0 0 720 360" role="img" aria-labelledby="validation-system-title validation-system-desc">
+                    <title id="validation-system-title">Ciclo de validação digital da Klout</title>
+                    <desc id="validation-system-desc">O usuário clica no anúncio, pesquisa no Google, valida informações no Google Business Profile e confirma a decisão no site.</desc>
+                    <defs>
+                      <marker id="validation-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z"></path>
+                      </marker>
+                    </defs>
+                    <path class="system-line" d="M188 90 H532 Q600 90 600 158"></path>
+                    <path class="system-line" d="M600 202 Q600 270 532 270 H188 Q120 270 120 202"></path>
+                    <path class="system-line system-line--muted" d="M120 158 Q120 122 144 104"></path>
+                    <circle class="system-node" cx="120" cy="90" r="38"></circle>
+                    <circle class="system-node" cx="600" cy="90" r="38"></circle>
+                    <circle class="system-node" cx="600" cy="270" r="38"></circle>
+                    <circle class="system-node" cx="120" cy="270" r="38"></circle>
+                    <text x="120" y="96">01</text>
+                    <text x="600" y="96">02</text>
+                    <text x="600" y="276">03</text>
+                    <text x="120" y="276">04</text>
+                    </svg>
+                    <aside class="success-story-validation-meta" aria-label="Resumo técnico do sistema de redução de CAC">
+                      <span>Hipótese operacional</span>
+                      <p>O ganho inicial de eficiência acontece quando cada clique pago leva a provas externas e a uma camada proprietária verificável.</p>
+                      <dl>
+                        <div><dt>Entrada</dt><dd>Tráfego pago qualificado</dd></div>
+                        <div><dt>Filtro</dt><dd>Busca investigativa</dd></div>
+                        <div><dt>Validação</dt><dd>GBP + site institucional</dd></div>
+                        <div><dt>Efeito</dt><dd>Maior confiança antes do contato</dd></div>
+                      </dl>
+                    </aside>
+                  </div>
+                  <ol>
+                    <li><span>01</span><strong>Anúncio Meta</strong><p>O usuário clica no anúncio da Klout no Facebook.</p></li>
+                    <li><span>02</span><strong>Busca ativa</strong><p>O perfil mais desejado pesquisa no Google antes de entrar em contato.</p></li>
+                    <li><span>03</span><strong>Google Business Profile</strong><p>CNPJ com SUSEP, endereço, telefone, site, descrição e avaliações confirmam consistência.</p></li>
+                    <li><span>04</span><strong>Site</strong><p>A camada final organiza a validação para uma decisão segura.</p></li>
+                  </ol>
+                </div>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const activateChallengeSlide = () => {
+        const stack = document.querySelector('.success-story-challenge-stack');
+        if (!(stack instanceof HTMLElement)) return;
+
+        const update = () => {
+          const rect = stack.getBoundingClientRect();
+          const scrollable = Math.max(rect.height - window.innerHeight, 1);
+          const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+          stack.style.setProperty('--challenge-slide-x', `${(1 - progress) * 110}%`);
+        };
+
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        window.setInterval(update, 50);
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', activateChallengeSlide, { once: true });
+      } else {
+        activateChallengeSlide();
+      }
+    })();
+  </script>
 
   <SiteFooter />
 </BaseLayout>
@@ -555,7 +624,7 @@ const benefits = [
     display: grid;
     gap: clamp(0.8rem, 1.35vw, 1.15rem);
     max-width: min(100%, 34rem);
-    margin: clamp(7.75rem, 9.4vw, 9.4rem) 0 0;
+    margin: clamp(5.6rem, 7vw, 7rem) 0 0;
     padding-left: clamp(1.35rem, 2vw, 1.8rem);
   }
 
@@ -608,39 +677,64 @@ const benefits = [
     filter: saturate(0.14) contrast(0.92) brightness(1.04);
   }
 
+  .success-story-process-vertical-stack {
+    position: relative;
+    z-index: 6;
+    height: 320vh;
+    background: var(--moura-paper);
+  }
+
+  .success-story-process-base {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--moura-paper);
+  }
+
+  .success-story-challenge-layer {
+    position: absolute;
+    inset-inline: 0;
+    top: 100vh;
+    z-index: 2;
+    min-height: 220vh;
+    overflow: visible;
+    background: var(--moura-paper);
+    box-shadow: 0 -1px 0 rgba(8, 8, 8, 0.045);
+  }
+
   .success-story-process {
     position: relative;
     z-index: 1;
     display: grid;
     min-height: 100vh;
+    height: 100vh;
     align-items: start;
     overflow: hidden;
     background: var(--moura-paper);
     color: var(--moura-black);
-    padding: clamp(6rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
+    padding: clamp(4.2rem, 5.7vw, 5.9rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
   }
 
   .success-story-process-shell {
     display: grid;
     align-items: start;
+    align-content: start;
     width: 100%;
     max-width: 88rem;
-    min-height: calc(100vh - clamp(10.5rem, 14.5vw, 14.5rem));
+    min-height: auto;
     margin-inline: auto;
-    padding-top: clamp(1rem, 2.2vw, 2.25rem);
   }
 
   .success-story-process-copy {
     display: grid;
     gap: clamp(1.15rem, 1.8vw, 1.6rem);
-    width: min(100%, 70rem);
+    width: min(100%, 39rem);
   }
 
-  .success-story-process-copy > p {
-    max-width: 39rem;
-  }
-
-  .success-story-process-copy p {
+  .success-story-process-copy p,
+  .success-story-challenge-copy p {
     margin: 0;
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
     font-size: clamp(0.98rem, 1.12vw, 1.18rem);
@@ -655,18 +749,47 @@ const benefits = [
     color: rgba(8, 8, 8, 0.78);
   }
 
-  .success-story-challenge {
+  .success-story-challenge-stack {
+    --challenge-slide-x: 110%;
+    position: relative;
+    z-index: 4;
+    height: 220vh;
+    background: var(--moura-paper);
+  }
+
+  .success-story-challenge-pin {
+    position: sticky;
+    top: 0;
+    display: grid;
+    min-height: 100vh;
+    height: 100vh;
+    align-items: stretch;
+    overflow: hidden;
+    background: var(--moura-paper);
+    color: var(--moura-black);
+    padding: clamp(6rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
+  }
+
+  .success-story-challenge-shell {
+    position: relative;
+    width: 100%;
+    max-width: 88rem;
+    min-height: calc(100vh - clamp(10.5rem, 14.5vw, 14.5rem));
+    margin-inline: auto;
+  }
+
+  .success-story-challenge-copy {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    z-index: 1;
     display: grid;
     gap: clamp(1.15rem, 1.8vw, 1.6rem);
-    max-width: 70rem;
-    margin-top: clamp(5rem, 8vw, 8rem);
+    width: min(100%, 39rem);
+    transform: translateY(-50%);
   }
 
-  .success-story-challenge > p {
-    max-width: 39rem;
-  }
-
-  .success-story-challenge h2 {
+  .success-story-challenge-copy h2 {
     margin: 0 0 clamp(0.35rem, 0.9vw, 0.75rem);
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
     font-size: clamp(2.75rem, 5.6vw, 6.2rem);
@@ -677,12 +800,62 @@ const benefits = [
     color: rgba(8, 8, 8, 0.46);
   }
 
+  .success-story-cac-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    min-height: 100%;
+    align-items: center;
+    overflow: hidden;
+    background: var(--moura-paper);
+    box-shadow: -1px 0 0 rgba(8, 8, 8, 0.055);
+    transform: translateX(var(--challenge-slide-x, 100%));
+    will-change: transform;
+  }
+
+  .success-story-cac-shell {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.34fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+  }
+
+  .success-story-cac-heading {
+    display: grid;
+    gap: clamp(0.9rem, 1.5vw, 1.2rem);
+    max-width: 24rem;
+  }
+
+  .success-story-cac-heading p {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.68rem, 0.78vw, 0.82rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.42);
+  }
+
+  .success-story-cac-heading h2 {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(2.85rem, 5.4vw, 5.9rem);
+    font-weight: 200;
+    line-height: 0.96;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.48);
+  }
+
   .success-story-validation-system {
     display: grid;
     gap: clamp(1.2rem, 2vw, 1.85rem);
-    margin-top: clamp(1.1rem, 2.5vw, 2.25rem);
-    padding-top: clamp(1rem, 2vw, 1.6rem);
-    border-top: 1px solid rgba(8, 8, 8, 0.07);
+    min-width: 0;
   }
 
   .success-story-validation-board {
@@ -1319,6 +1492,8 @@ const benefits = [
     .success-story-stack,
     .success-story-context-stack,
     .success-story-next-stack,
+    .success-story-process-vertical-stack,
+    .success-story-challenge-stack,
     .success-story-details,
     .success-story-hero,
     .success-story-hero-shell,
@@ -1329,4 +1504,161 @@ const benefits = [
     .success-story-stack,
     .success-story-context-stack,
     .success-story-next-stack,
-  /style>
+    .success-story-process-vertical-stack,
+    .success-story-challenge-stack {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      margin-top: 0;
+    }
+
+    .success-story-details-layer,
+    .success-story-hero-layer,
+    .success-story-context-base,
+    .success-story-context-layer,
+    .success-story-next-base,
+    .success-story-next-layer,
+    .success-story-process-base,
+    .success-story-challenge-layer {
+      position: static;
+      height: auto;
+      min-height: auto;
+      overflow: visible;
+    }
+
+    .success-story-hero-layer {
+      order: 1;
+    }
+
+    .success-story-details-layer {
+      order: 2;
+    }
+
+    .success-story-context-base,
+    .success-story-next-base {
+      display: none;
+    }
+
+    .success-story-context-layer,
+    .success-story-next-layer,
+    .success-story-process-base,
+    .success-story-challenge-layer {
+      order: 1;
+    }
+
+    .success-story-hero {
+      min-height: 100vh;
+    }
+
+    .success-story-details,
+    .success-story-context,
+    .success-story-next,
+    .success-story-process,
+    .success-story-challenge-pin {
+      min-height: auto;
+      height: auto;
+      padding-block: 5.25rem;
+    }
+
+    .success-story-context-shell,
+    .success-story-next-shell,
+    .success-story-process-shell,
+    .success-story-challenge-shell {
+      display: grid;
+      gap: 3.25rem;
+      min-height: auto;
+    }
+
+    .success-story-context-top {
+      grid-template-columns: auto minmax(3rem, 1fr);
+      gap: 1.1rem;
+    }
+
+    .success-story-context-top p {
+      grid-column: 1 / -1;
+      max-width: min(100%, 31rem);
+      margin-top: 1.4rem;
+    }
+
+    .success-story-context-body,
+    .success-story-cac-shell,
+    .success-story-validation-board {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .success-story-founder-signature {
+      position: static;
+      justify-self: end;
+      margin-top: 2.5rem;
+    }
+
+    .success-story-founder-quote p,
+    .success-story-next-copy p,
+    .success-story-process-copy p,
+    .success-story-challenge-copy p {
+      font-size: clamp(0.98rem, 4vw, 1.14rem);
+      line-height: 1.52;
+    }
+
+    .success-story-founder-quote-lead {
+      max-width: min(100%, 31rem);
+      padding-left: 1.35rem;
+      font-size: clamp(1.55rem, 7.4vw, 2.35rem) !important;
+      line-height: 1.1 !important;
+      transform: translateY(-0.45rem);
+    }
+
+    .success-story-bridge-image {
+      position: relative;
+      top: auto;
+      right: auto;
+      width: min(100%, 24rem);
+      aspect-ratio: 751 / 1536;
+      justify-self: end;
+      transform: none;
+    }
+
+    .success-story-challenge-copy,
+    .success-story-cac-slide {
+      position: static;
+      transform: none;
+      width: min(100%, 39rem);
+    }
+
+    .success-story-cac-slide {
+      min-height: auto;
+      overflow: visible;
+      box-shadow: none;
+    }
+
+    .success-story-cac-heading h2,
+    .success-story-challenge-copy h2 {
+      font-size: clamp(2.25rem, 13vw, 4rem);
+    }
+
+    .success-story-validation-meta {
+      padding-left: 0;
+      padding-top: 1.25rem;
+      border-left: 0;
+      border-top: 1px solid rgba(8, 8, 8, 0.075);
+    }
+
+    .success-story-validation-system ol {
+      grid-template-columns: 1fr;
+    }
+
+    .success-story-validation-system li p {
+      font-size: clamp(0.86rem, 3.6vw, 0.96rem);
+    }
+
+    .success-story-hs-insignia {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      justify-self: start;
+      order: 3;
+      margin: 2.5rem 0 0 clamp(1.5rem, 4vw, 4.5rem);
+    }
+  }
+</style>
