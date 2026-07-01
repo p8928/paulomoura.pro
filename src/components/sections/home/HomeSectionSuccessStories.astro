@@ -1,0 +1,231 @@
+<section data-nav-surface="light" class="success-stories-section" aria-labelledby="success-stories-title">
+  <div class="success-stories-shell">
+    <div data-nav-surface="dark" class="success-stories-brand" aria-label="Cliente em destaque">
+      <img
+        src="/images/partners/klout/logos/klout-logo_light__paulomoura-pro.webp"
+        alt="Klout Seguros"
+        width="839"
+        height="262"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div data-nav-surface="light" class="success-stories-content">
+      <div class="success-stories-testimonial">
+        <p class="success-stories-kicker">História de sucesso</p>
+        <blockquote id="success-stories-title">
+          “A presença ficou mais clara, confiável e alinhada ao padrão de atendimento que a Klout já entregava.”
+        </blockquote>
+        <p class="success-stories-author">
+          <span>Cliente Klout</span>
+          <span>Direção, Klout Seguros</span>
+        </p>
+      </div>
+
+      <div class="success-stories-summary">
+        <p>
+          A Klout Seguros evoluiu a sua presença digital baseada em anúncios na plataforma Meta e redes sociais para um ecossistema de autoridade, confiabilidade e experiência do usuário.
+        </p>
+        <a class="success-stories-cta" href="/success-stories/klout-seguros/">
+          Ver história de sucesso <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .success-stories-section {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(90deg, #060606 0 50%, var(--moura-paper) 50% 100%);
+    color: var(--moura-black);
+  }
+
+  .success-stories-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .success-stories-brand {
+    display: grid;
+    place-items: center;
+    padding: clamp(6rem, 9vw, 9rem) clamp(1.5rem, 5vw, 5rem);
+    background:
+      radial-gradient(circle at 24% 18%, rgba(167, 124, 61, 0.14), transparent 30%),
+      linear-gradient(145deg, #050505 0%, #10100f 54%, #060606 100%);
+  }
+
+  .success-stories-brand img {
+    width: clamp(14rem, 29vw, 28rem);
+    height: auto;
+    max-width: min(72vw, 100%);
+    filter: drop-shadow(0 1.4rem 3rem rgba(0, 0, 0, 0.24));
+  }
+
+  .success-stories-content {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(3rem, 6vw, 6rem);
+    padding: clamp(6rem, 9vw, 9rem) clamp(1.5rem, 5vw, 5rem) clamp(5rem, 8vw, 8rem);
+    background: var(--moura-paper);
+  }
+
+  .success-stories-testimonial {
+    display: grid;
+    align-content: start;
+    gap: clamp(1rem, 1.8vw, 1.4rem);
+    max-width: 42rem;
+  }
+
+  .success-stories-kicker {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.68rem, 0.78vw, 0.82rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.62);
+  }
+
+  .success-stories-testimonial blockquote {
+    margin: 0;
+    border-top: 1px solid rgba(8, 8, 8, 0.12);
+    padding-top: clamp(1rem, 1.8vw, 1.5rem);
+    font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+    font-size: clamp(2.15rem, 4.1vw, 5rem);
+    font-weight: 100;
+    line-height: 1;
+    letter-spacing: 0;
+    color: rgba(8, 8, 8, 0.9);
+  }
+
+  .success-stories-author {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    color: rgba(8, 8, 8, 0.68);
+  }
+
+  .success-stories-author span:first-child {
+    font-size: clamp(0.98rem, 1.08vw, 1.12rem);
+    font-weight: 400;
+    line-height: 1.25;
+    color: rgba(8, 8, 8, 0.86);
+  }
+
+  .success-stories-author span:last-child {
+    font-size: 0.76rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .success-stories-summary {
+    display: grid;
+    gap: clamp(1.5rem, 2.4vw, 2.25rem);
+    align-self: end;
+    max-width: 40rem;
+    border-top: 1px solid rgba(167, 124, 61, 0.28);
+    padding-top: clamp(1.1rem, 1.8vw, 1.45rem);
+  }
+
+  .success-stories-summary p {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(1.08rem, 1.45vw, 1.5rem);
+    font-weight: 300;
+    line-height: 1.46;
+    letter-spacing: 0.01em;
+    color: rgba(8, 8, 8, 0.72);
+  }
+
+  .success-stories-cta {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.7rem;
+    border-bottom: 1px solid rgba(8, 8, 8, 0.28);
+    padding-bottom: 0.35rem;
+    font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.9);
+    transition:
+      border-color 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-stories-cta span {
+    font-size: 1rem;
+    line-height: 0.8;
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-stories-cta:hover,
+  .success-stories-cta:focus-visible {
+    border-color: rgba(167, 124, 61, 0.68);
+    color: rgba(8, 8, 8, 0.72);
+    transform: translateY(-1px);
+  }
+
+  .success-stories-cta:hover span,
+  .success-stories-cta:focus-visible span {
+    transform: translateX(0.22rem);
+  }
+
+  @media (max-width: 900px) {
+    .success-stories-section {
+      min-height: auto;
+      background: var(--moura-paper);
+    }
+
+    .success-stories-shell {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .success-stories-brand {
+      min-height: 46vh;
+      padding-block: 5rem;
+    }
+
+    .success-stories-brand img {
+      width: clamp(13rem, 52vw, 22rem);
+    }
+
+    .success-stories-content {
+      grid-template-rows: auto;
+      padding-block: 5.25rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .success-stories-brand {
+      min-height: 38vh;
+    }
+
+    .success-stories-testimonial blockquote {
+      font-size: clamp(2rem, 9vw, 3.1rem);
+      line-height: 1.04;
+    }
+
+    .success-stories-summary p {
+      font-size: 1.02rem;
+    }
+
+    .success-stories-cta {
+      max-width: 100%;
+      line-height: 1.35;
+    }
+  }
+</style>

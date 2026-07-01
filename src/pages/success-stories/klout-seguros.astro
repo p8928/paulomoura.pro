@@ -1,0 +1,1332 @@
+---
+import HeroNavigation from '@components/navigation/HeroNavigation.svelte';
+import SiteFooter from '@components/site/SiteFooter.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const challenges = [
+  'Maximizar a percepção dos valores da Klout.',
+  'Reduzir o custo de aquisição de clientes.',
+  'Tornar a marca legível para motores de busca e IAs.',
+  'Criar identidade visual consonante com a sofisticação da consultoria.',
+];
+
+const benefits = [
+  'Geração de leads orgânicos (média de 35% altamente qualificados).',
+  'Ativos digitais que validam a confiança do usuário que vê os anúncios na Meta.',
+  'Experiência digital rápida, consistente e compatível com o padrão da consultoria.',
+  'Google Business Profile otimizado e configurado para crescer com conteúdo e campanhas no Google Ads.',
+];
+---
+
+<BaseLayout
+  title="Klout Seguros | História de sucesso | MOURA"
+  description="História de sucesso da Klout Seguros: presença digital, autoridade orgânica, confiança para tráfego pago e experiência do usuário."
+  canonicalPath="/success-stories/klout-seguros/"
+  showChrome={false}
+>
+  <script>
+    import '@scripts/lenis';
+
+    const activateContextSection = () => {
+      const layer = document.querySelector('.success-story-context-layer');
+      const section = document.querySelector('.success-story-context');
+
+      if (!(layer instanceof HTMLElement) || !(section instanceof HTMLElement)) return;
+
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const rect = layer.getBoundingClientRect();
+        section.classList.toggle('is-context-open', rect.top <= window.innerHeight * 0.3);
+      };
+
+      const requestUpdate = () => {
+        if (frame) return;
+        frame = window.requestAnimationFrame(update);
+      };
+
+      update();
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', activateContextSection, { once: true });
+    } else {
+      activateContextSection();
+    }
+  </script>
+
+  <HeroNavigation client:load />
+
+  <div class="success-story-stack">
+    <div class="success-story-details-layer">
+      <section class="success-story-details" data-nav-surface="light" aria-labelledby="success-story-details-title">
+        <div class="success-story-details-shell">
+          <header class="success-story-details-heading">
+            <p>Ficha técnica</p>
+            <h1 id="success-story-details-title">Klout Seguros</h1>
+            <p class="success-story-transition">
+              Descoberta, validação e confiança passaram a operar como partes do mesmo sistema de presença.
+            </p>
+          </header>
+
+          <div class="success-story-profile" aria-label="Informações do projeto">
+            <a class="success-story-summary-download" href="#">Download do resumo em PDF</a>
+            <dl class="success-story-facts">
+              <div>
+                <dt>Nome</dt>
+                <dd>Klout Seguros</dd>
+              </div>
+              <div>
+                <dt>Localização</dt>
+                <dd>São Paulo/SP | Brasil</dd>
+              </div>
+              <div>
+                <dt>Site</dt>
+                <dd><a href="https://kloutseguros.com.br" target="_blank" rel="noreferrer">kloutseguros.com.br</a></dd>
+              </div>
+              <div>
+                <dt>Setor</dt>
+                <dd><a href="/setores/consultoria/">Consultoria</a></dd>
+              </div>
+            </dl>
+
+            <div class="success-story-proof-grid">
+              <section class="success-story-proof-block" aria-labelledby="success-story-challenges-title">
+                <p class="success-story-proof-label" id="success-story-challenges-title">Desafios</p>
+                <ol>
+                  {challenges.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{item}</li>)}
+                </ol>
+              </section>
+
+              <section class="success-story-proof-block success-story-proof-block--gold" aria-labelledby="success-story-benefits-title">
+                <p class="success-story-proof-label" id="success-story-benefits-title">Benefícios</p>
+                <ol>
+                  {benefits.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{item}</li>)}
+                </ol>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <a class="success-story-hs-insignia" href="/m-high-standards-klout/" aria-label="Ver validação HS - High Standards da Klout Seguros">
+          <strong>HS</strong>
+          <i aria-hidden="true"></i>
+          <span>High<br />Standards</span>
+        </a>
+      </section>
+    </div>
+
+    <div class="success-story-hero-layer">
+      <section class="success-story-hero" data-nav-surface="dark" aria-labelledby="success-story-hero-title">
+        <div class="success-story-hero-shell">
+          <div class="success-story-hero-brand" aria-label="Cliente em destaque">
+            <img
+              src="/images/partners/klout/logos/klout-logo_light__paulomoura-pro.webp"
+              alt="Klout Seguros"
+              width="839"
+              height="262"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="success-story-hero-copy">
+            <p>História de sucesso</p>
+            <h2 id="success-story-hero-title">
+              Da presença limitada a links patrocinados e redes sociais à presença digital que gera leads qualificados organicamente e valida confiança para tráfego pago de terceiros.
+            </h2>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <div class="success-story-context-stack">
+    <div class="success-story-context-base" data-nav-surface="light" aria-hidden="true"></div>
+    <div class="success-story-context-layer">
+      <section class="success-story-context" data-nav-surface="light" aria-labelledby="success-story-context-title">
+        <div class="success-story-context-shell">
+          <div class="success-story-context-top">
+            <img
+              class="success-story-context-shield"
+              src="/images/partners/klout/logos/klout-shield_dark__paulomoura-pro.webp"
+              alt="Klout Seguros"
+              width="221"
+              height="297"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="success-story-context-line" aria-hidden="true"></span>
+            <p id="success-story-context-title">
+              A Klout oferece inteligência em planos de saúde para pessoas e empresas por meio de consultoria personalizada, viabilizada pela leitura técnica profunda e parceiros consolidados no mercado.
+            </p>
+          </div>
+
+          <div class="success-story-context-body">
+            <blockquote class="success-story-founder-quote">
+              <p class="success-story-founder-quote-lead">
+                <em>Klout</em> significa <em>influência</em>. Essa palavra define muito bem o nosso propósito: influenciar decisões que favoreçam a qualidade de vida das pessoas.
+              </p>
+              <p>
+                Para cumprir o objetivo, oferecemos consultoria em planos de saúde respaldada pela nossa inteligência de mercado e equipe técnica capacitada que estuda cada cenário de maneira próxima, o que resulta na solução mais aderente possível ao contexto do cliente.”
+              </p>
+            </blockquote>
+          </div>
+
+          <footer class="success-story-founder-signature">
+            <span>Kennedy Souza</span>
+            <span class="success-story-founder-role">
+              Sócio-fundador da Klout Seguros
+              <a
+                href="https://www.linkedin.com/in/kennedy-souza-328146330/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn de Kennedy Souza"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <path d="M26.111,3H5.889c-1.595,0-2.889,1.293-2.889,2.889V26.111c0,1.595,1.293,2.889,2.889,2.889H26.111c1.595,0,2.889-1.293,2.889-2.889V5.889c0-1.595-1.293-2.889-2.889-2.889ZM10.861,25.389h-3.877V12.87h3.877v12.519Zm-1.957-14.158c-1.267,0-2.293-1.034-2.293-2.31s1.026-2.31,2.293-2.31,2.292,1.034,2.292,2.31-1.026,2.31-2.292,2.31Zm16.485,14.158h-3.858v-6.571c0-1.802-.685-2.809-2.111-2.809-1.551,0-2.362,1.048-2.362,2.809v6.571h-3.718V12.87h3.718v1.686s1.118-2.069,3.775-2.069,4.556,1.621,4.556,4.975v7.926Z" fill-rule="evenodd"></path>
+                </svg>
+              </a>
+            </span>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="success-story-next-stack">
+    <div class="success-story-next-base" data-nav-surface="light" aria-hidden="true"></div>
+    <div class="success-story-next-layer">
+      <section class="success-story-next" data-nav-surface="light" aria-label="Continuação da história de sucesso Klout Seguros">
+        <div class="success-story-next-shell">
+          <div class="success-story-next-copy">
+            <h2 class="success-story-next-kicker">Contexto</h2>
+            <p>
+              Como negócio, a Klout se desenvolveu sob dois pilares: qualidade técnica e publicidade online. Com crescimento acelerado, a empresa entendeu que era momento de avançar em aspectos de marketing, incluindo branding, site e identidade visual, e contrato uma agência de marketing para colocar transformação em prática.
+            </p>
+            <p>
+              Prazos longos para tarefas simples, uso massivo de inteligência artificial no trabalho criativo e visão generalista ditando as entregas, sintomas comuns de serviços baseados em volume de projetos, sinalizaram uma quebra de expectativas.
+            </p>
+            <blockquote class="success-story-next-quote">
+              <p>“A gente buscava por uma solução personalizada para levar a nossa mensagem ao mercado, e percebemos que isso exigia um outro tipo de parceria”</p>
+              <footer>Kennedy Souza</footer>
+            </blockquote>
+          </div>
+
+          <figure class="success-story-bridge-image" aria-hidden="true">
+            <img
+              src="/images/partners/klout/klout_success-story_image_01.webp"
+              alt=""
+              width="751"
+              height="1536"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="success-story-process" data-nav-surface="light" aria-label="Próxima etapa da história Klout Seguros">
+    <div class="success-story-process-shell">
+      <div class="success-story-process-copy">
+        <p>
+          Contextos como o da Klout sugerem uma direção de presença digital com proximidade em todas as etapas. A natureza das agências, mesmo aquelas que prometem personalização, contraria a prática por envolver muitas pessoas em múltiplos projetos cujos processos em si são distantes do cliente.
+        </p>
+        <p>
+          A Klout precisava ser lida, escutada e interpretada por quem tenha domínio de todos os fundamentos e disciplinas para redirecionar o branding, a comunicação e o framework tecnológico em conformidade com o digital moderno.
+        </p>
+        <p>
+          <strong>Desde o princípio foi uma questão de transpor os valores e as características que já faziam da Klout um sucesso, e os líderes estavam conscientes disso.</strong>
+        </p>
+
+        <div class="success-story-challenge">
+          <h2>Desafio</h2>
+          <p>
+            A consultoria sofisticada coloca o serviço da Klout em posição distinta de corretoras. A mesma distinção se aplica ao perfil do cliente: ticket médio elevado, acesso a hospitais, clínicas e laboratórios de primeira linha, e decisão mais calculada — o que passa muito pela transmissão de confiança.
+          </p>
+          <p>
+            Em curto prazo, fazer da presença digital uma validadora de confiabilidade é mais importante do que mirar a geração de tráfego orgânico porque as campanhas de anúncios já eram bem executadas pela equipe. Então a redução de CAC inicialmente partiria do aumento de eficiência dos links patrocinados.
+          </p>
+
+          <div class="success-story-validation-system" aria-label="Ciclo de validação da presença digital da Klout">
+            <div class="success-story-validation-board">
+              <svg viewBox="0 0 720 360" role="img" aria-labelledby="validation-system-title validation-system-desc">
+              <title id="validation-system-title">Ciclo de validação digital da Klout</title>
+              <desc id="validation-system-desc">O usuário clica no anúncio, pesquisa no Google, valida informações no Google Business Profile e confirma a decisão no site.</desc>
+              <defs>
+                <marker id="validation-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z"></path>
+                </marker>
+              </defs>
+              <path class="system-line" d="M188 90 H532 Q600 90 600 158"></path>
+              <path class="system-line" d="M600 202 Q600 270 532 270 H188 Q120 270 120 202"></path>
+              <path class="system-line system-line--muted" d="M120 158 Q120 122 144 104"></path>
+              <circle class="system-node" cx="120" cy="90" r="38"></circle>
+              <circle class="system-node" cx="600" cy="90" r="38"></circle>
+              <circle class="system-node" cx="600" cy="270" r="38"></circle>
+              <circle class="system-node" cx="120" cy="270" r="38"></circle>
+              <text x="120" y="96">01</text>
+              <text x="600" y="96">02</text>
+              <text x="600" y="276">03</text>
+              <text x="120" y="276">04</text>
+              </svg>
+              <aside class="success-story-validation-meta" aria-label="Resumo técnico do sistema de redução de CAC">
+                <span>Hipótese operacional</span>
+                <p>O ganho inicial de eficiência acontece quando cada clique pago leva a provas externas e a uma camada proprietária verificável.</p>
+                <dl>
+                  <div><dt>Entrada</dt><dd>Tráfego pago qualificado</dd></div>
+                  <div><dt>Filtro</dt><dd>Busca investigativa</dd></div>
+                  <div><dt>Validação</dt><dd>GBP + site institucional</dd></div>
+                  <div><dt>Efeito</dt><dd>Maior confiança antes do contato</dd></div>
+                </dl>
+              </aside>
+            </div>
+            <ol>
+              <li><span>01</span><strong>Anúncio Meta</strong><p>O usuário clica no anúncio da Klout no Facebook.</p></li>
+              <li><span>02</span><strong>Busca ativa</strong><p>O perfil mais desejado pesquisa no Google antes de entrar em contato.</p></li>
+              <li><span>03</span><strong>Google Business Profile</strong><p>CNPJ com SUSEP, endereço, telefone, site, descrição e avaliações confirmam consistência.</p></li>
+              <li><span>04</span><strong>Site</strong><p>A camada final organiza a validação para uma decisão segura.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .success-story-stack {
+    position: relative;
+    height: 300vh;
+    background: var(--moura-paper);
+  }
+
+  .success-story-details-layer {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .success-story-hero-layer {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .success-story-context-stack {
+    position: relative;
+    z-index: 4;
+    height: 200vh;
+    margin-top: -200vh;
+    background: transparent;
+  }
+
+  .success-story-context-base {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    height: 100vh;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .success-story-context-layer {
+    position: absolute;
+    inset-inline: 0;
+    top: 100vh;
+    z-index: 2;
+    min-height: 100vh;
+    background: var(--moura-paper);
+  }
+
+  .success-story-next-stack {
+    position: relative;
+    z-index: 5;
+    height: 200vh;
+    margin-top: -100vh;
+    background: transparent;
+  }
+
+  .success-story-next-base {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    height: 100vh;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .success-story-next-layer {
+    position: absolute;
+    inset-inline: 0;
+    top: 100vh;
+    z-index: 2;
+    min-height: 100vh;
+    overflow: visible;
+    background: var(--moura-paper);
+    box-shadow: 0 -1px 0 rgba(8, 8, 8, 0.045);
+  }
+
+  .success-story-hero {
+    display: grid;
+    min-height: 100vh;
+    height: 100vh;
+    align-items: stretch;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(167, 124, 61, 0.14), transparent 28%),
+      linear-gradient(145deg, #050505 0%, #10100f 54%, #060606 100%);
+    color: var(--moura-ivory);
+  }
+
+  .success-story-details {
+    position: relative;
+    z-index: 0;
+    display: grid;
+    min-height: 100vh;
+    height: 100vh;
+    align-items: center;
+    overflow: hidden;
+    background: var(--moura-paper);
+    color: var(--moura-black);
+    padding: clamp(5.75rem, 7vw, 7.25rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.25rem, 5.6vw, 5.75rem);
+  }
+
+  .success-story-hs-insignia {
+    position: absolute;
+    left: clamp(1.5rem, 4vw, 4.5rem);
+    bottom: clamp(1.6rem, 3vw, 3rem);
+    z-index: 1;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    gap: clamp(0.38rem, 0.8vw, 0.7rem);
+    width: clamp(5rem, 6.7vw, 6.8rem);
+    padding: clamp(0.62rem, 1.15vw, 0.9rem) clamp(0.48rem, 0.86vw, 0.72rem);
+    text-decoration: none;
+    transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-story-hs-insignia::before,
+  .success-story-hs-insignia::after {
+    content: "";
+    position: absolute;
+    width: clamp(1.15rem, 1.9vw, 1.75rem);
+    height: clamp(1.15rem, 1.9vw, 1.75rem);
+    pointer-events: none;
+    opacity: 0.72;
+  }
+
+  .success-story-hs-insignia::before {
+    top: 0;
+    left: 0;
+    border-top: 1px solid rgba(8, 8, 8, 0.18);
+    border-left: 1px solid rgba(8, 8, 8, 0.12);
+  }
+
+  .success-story-hs-insignia::after {
+    right: 0;
+    bottom: 0;
+    border-right: 1px solid rgba(8, 8, 8, 0.12);
+    border-bottom: 1px solid rgba(8, 8, 8, 0.18);
+  }
+
+  .success-story-hs-insignia strong {
+    position: relative;
+    z-index: 1;
+    display: block;
+    font-family: "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(1.85rem, 3.35vw, 3.05rem);
+    font-weight: 100;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: rgba(8, 8, 8, 0.78);
+  }
+
+  .success-story-hs-insignia i {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: clamp(1.25rem, 2.25vw, 2rem);
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(167, 124, 61, 0.86), transparent);
+    box-shadow: 0 0 10px rgba(167, 124, 61, 0.28);
+  }
+
+  .success-story-hs-insignia:hover,
+  .success-story-hs-insignia:focus-visible {
+    opacity: 0.78;
+    transform: translateY(-1px);
+  }
+
+  .success-story-hs-insignia span {
+    position: relative;
+    z-index: 1;
+    display: block;
+    font-family: "Neue Haas Display", "Outfit", sans-serif;
+    font-size: clamp(0.48rem, 0.58vw, 0.6rem);
+    font-weight: 300;
+    line-height: 1.16;
+    letter-spacing: 0.24em;
+    text-align: center;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.46);
+  }
+
+  .success-story-context {
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    align-items: start;
+    background: var(--moura-paper);
+    color: var(--moura-black);
+    padding: clamp(6rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
+  }
+
+  .success-story-context-shell {
+    display: grid;
+    align-content: start;
+    gap: clamp(4rem, 8vw, 7rem);
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+  }
+
+  .success-story-next {
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    align-items: start;
+    background: var(--moura-paper);
+    color: var(--moura-black);
+    padding: clamp(6rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
+  }
+
+  .success-story-next-shell {
+    position: relative;
+    width: 100%;
+    max-width: 88rem;
+    min-height: calc(100vh - clamp(10.5rem, 14.5vw, 14.5rem));
+    margin-inline: auto;
+  }
+
+  .success-story-next-kicker {
+    margin: 0 0 clamp(1rem, 1.8vw, 1.55rem);
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(3.1rem, 6.2vw, 6.9rem);
+    font-weight: 200;
+    line-height: 0.94;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.48);
+  }
+
+  .success-story-next-copy {
+    display: grid;
+    align-content: center;
+    gap: clamp(1.15rem, 1.8vw, 1.6rem);
+    width: min(100%, 39rem);
+    min-height: inherit;
+  }
+
+  .success-story-next-copy p {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
+    font-weight: 300;
+    line-height: 1.52;
+    letter-spacing: 0.01em;
+    color: rgba(8, 8, 8, 0.66);
+  }
+
+  .success-story-next-quote {
+    position: relative;
+    display: grid;
+    gap: clamp(0.8rem, 1.35vw, 1.15rem);
+    max-width: min(100%, 34rem);
+    margin: clamp(7.75rem, 9.4vw, 9.4rem) 0 0;
+    padding-left: clamp(1.35rem, 2vw, 1.8rem);
+  }
+
+  .success-story-next-quote::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.18rem;
+    width: 1px;
+    height: calc(100% - 0.18rem);
+    background: linear-gradient(180deg, rgba(167, 124, 61, 0.42), rgba(8, 8, 8, 0.055));
+  }
+
+  .success-story-next-quote p {
+    font-size: clamp(1.18rem, 1.65vw, 1.72rem);
+    font-weight: 300;
+    line-height: 1.36;
+    color: rgba(8, 8, 8, 0.78);
+  }
+
+  .success-story-next-quote footer {
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.7rem, 0.78vw, 0.82rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.4);
+  }
+
+  .success-story-bridge-image {
+    position: absolute;
+    z-index: 1;
+    right: clamp(1.5rem, 4vw, 4.5rem);
+    top: 90%;
+    width: min(34vw, 28rem);
+    aspect-ratio: 751 / 1536;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    transform: translateY(-50%);
+    background: rgba(8, 8, 8, 0.04);
+  }
+
+  .success-story-bridge-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: saturate(0.14) contrast(0.92) brightness(1.04);
+  }
+
+  .success-story-process {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    min-height: 100vh;
+    align-items: start;
+    overflow: hidden;
+    background: var(--moura-paper);
+    color: var(--moura-black);
+    padding: clamp(6rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
+  }
+
+  .success-story-process-shell {
+    display: grid;
+    align-items: start;
+    width: 100%;
+    max-width: 88rem;
+    min-height: calc(100vh - clamp(10.5rem, 14.5vw, 14.5rem));
+    margin-inline: auto;
+    padding-top: clamp(1rem, 2.2vw, 2.25rem);
+  }
+
+  .success-story-process-copy {
+    display: grid;
+    gap: clamp(1.15rem, 1.8vw, 1.6rem);
+    width: min(100%, 70rem);
+  }
+
+  .success-story-process-copy > p {
+    max-width: 39rem;
+  }
+
+  .success-story-process-copy p {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
+    font-weight: 300;
+    line-height: 1.52;
+    letter-spacing: 0.01em;
+    color: rgba(8, 8, 8, 0.66);
+  }
+
+  .success-story-process-copy strong {
+    font-weight: 400;
+    color: rgba(8, 8, 8, 0.78);
+  }
+
+  .success-story-challenge {
+    display: grid;
+    gap: clamp(1.15rem, 1.8vw, 1.6rem);
+    max-width: 70rem;
+    margin-top: clamp(5rem, 8vw, 8rem);
+  }
+
+  .success-story-challenge > p {
+    max-width: 39rem;
+  }
+
+  .success-story-challenge h2 {
+    margin: 0 0 clamp(0.35rem, 0.9vw, 0.75rem);
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(2.75rem, 5.6vw, 6.2rem);
+    font-weight: 200;
+    line-height: 0.95;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.46);
+  }
+
+  .success-story-validation-system {
+    display: grid;
+    gap: clamp(1.2rem, 2vw, 1.85rem);
+    margin-top: clamp(1.1rem, 2.5vw, 2.25rem);
+    padding-top: clamp(1rem, 2vw, 1.6rem);
+    border-top: 1px solid rgba(8, 8, 8, 0.07);
+  }
+
+  .success-story-validation-board {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) minmax(12rem, 18rem);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .success-story-validation-system svg {
+    width: 100%;
+    height: auto;
+    color: rgba(8, 8, 8, 0.66);
+  }
+
+  .success-story-validation-meta {
+    display: grid;
+    align-content: center;
+    gap: clamp(1.15rem, 1.9vw, 1.75rem);
+    margin: 0;
+    padding-left: clamp(1.35rem, 2.4vw, 2rem);
+    border-left: 1px solid rgba(8, 8, 8, 0.075);
+  }
+
+  .success-story-validation-meta span {
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: 0.62rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(167, 124, 61, 0.72);
+  }
+
+  .success-story-validation-meta p {
+    max-width: 16.5rem;
+    font-size: clamp(0.86rem, 0.98vw, 1rem);
+    line-height: 1.55;
+    color: rgba(8, 8, 8, 0.56);
+  }
+
+  .success-story-validation-meta dl {
+    display: grid;
+    gap: 0.86rem;
+    margin: clamp(0.25rem, 0.8vw, 0.6rem) 0 0;
+    padding-top: clamp(0.85rem, 1.4vw, 1.15rem);
+    border-top: 1px solid rgba(8, 8, 8, 0.055);
+  }
+
+  .success-story-validation-meta div {
+    display: grid;
+    grid-template-columns: 5.4rem minmax(0, 1fr);
+    gap: 0.95rem;
+    align-items: baseline;
+  }
+
+  .success-story-validation-meta dt,
+  .success-story-validation-meta dd {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: 0.64rem;
+    font-weight: 300;
+    line-height: 1.35;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .success-story-validation-meta dt {
+    color: rgba(8, 8, 8, 0.34);
+  }
+
+  .success-story-validation-meta dd {
+    color: rgba(8, 8, 8, 0.52);
+  }
+
+  .success-story-validation-system marker path {
+    fill: rgba(167, 124, 61, 0.62);
+  }
+
+  .success-story-validation-system .system-line {
+    fill: none;
+    stroke: rgba(8, 8, 8, 0.28);
+    stroke-width: 1;
+    stroke-dasharray: 7 7;
+    marker-end: url(#validation-arrow);
+  }
+
+  .success-story-validation-system .system-line--muted {
+    stroke: rgba(167, 124, 61, 0.28);
+  }
+
+  .success-story-validation-system .system-node {
+    fill: var(--moura-paper);
+    stroke: rgba(8, 8, 8, 0.34);
+    stroke-width: 1;
+  }
+
+  .success-story-validation-system text {
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-anchor: middle;
+    fill: rgba(8, 8, 8, 0.58);
+  }
+
+  .success-story-validation-system ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 1.8vw, 1.35rem) clamp(1.2rem, 2.2vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .success-story-validation-system li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.3rem 0.75rem;
+    min-width: 0;
+  }
+
+  .success-story-validation-system li span {
+    grid-row: span 2;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: 0.18em;
+    color: rgba(167, 124, 61, 0.76);
+  }
+
+  .success-story-validation-system li strong {
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.78rem, 0.86vw, 0.9rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.68);
+  }
+
+  .success-story-validation-system li p {
+    font-size: clamp(0.82rem, 0.92vw, 0.96rem);
+    line-height: 1.45;
+    color: rgba(8, 8, 8, 0.54);
+  }
+
+  .success-story-context-top {
+    display: grid;
+    grid-template-columns: auto minmax(5rem, 1fr) minmax(18rem, 31rem);
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.8rem);
+  }
+
+  .success-story-context-shield {
+    width: clamp(2rem, 3vw, 3rem);
+    height: auto;
+    opacity: 0;
+    transform: translateY(0.45rem);
+    transition:
+      opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-story-context-line {
+    display: block;
+    height: 1px;
+    margin-top: 0;
+    background: linear-gradient(90deg, rgba(8, 8, 8, 0.2), rgba(167, 124, 61, 0.32), transparent);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-story-context-top p {
+    max-width: 31rem;
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
+    font-weight: 300;
+    line-height: 1.52;
+    letter-spacing: 0.01em;
+    color: rgba(8, 8, 8, 0.66);
+    opacity: 0;
+    transform: translateY(0.45rem);
+    transition:
+      opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) 260ms,
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 260ms;
+  }
+
+  .success-story-context-body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(12rem, 0.5fr);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .success-story-founder-quote {
+    display: grid;
+    gap: clamp(1.1rem, 1.9vw, 1.8rem);
+    max-width: min(100%, 39rem);
+    margin: 0;
+    align-self: center;
+    padding-left: clamp(0.4rem, 0.8vw, 0.75rem);
+    opacity: 0;
+    transform: translateY(0.7rem);
+    transition:
+      opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1) 720ms,
+      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1) 720ms;
+  }
+
+  .success-story-founder-quote p {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
+    font-weight: 300;
+    line-height: 1.52;
+    letter-spacing: 0.01em;
+    color: rgba(8, 8, 8, 0.66);
+  }
+
+  .success-story-founder-quote-lead {
+    position: relative;
+    max-width: min(100%, 39rem);
+    margin-bottom: clamp(0.35rem, 0.8vw, 0.75rem) !important;
+    padding-top: 0;
+    padding-left: clamp(1.45rem, 2.2vw, 2rem);
+    font-size: clamp(1.65rem, 3.05vw, 3.25rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.08 !important;
+    letter-spacing: 0 !important;
+    color: rgba(8, 8, 8, 0.9) !important;
+    transform: translateY(clamp(-1.25rem, -1.4vw, -0.7rem));
+  }
+
+  .success-story-founder-quote-lead em {
+    font-style: italic;
+    font-weight: inherit;
+    color: inherit;
+  }
+
+  .success-story-founder-quote-lead::before {
+    content: "'";
+    position: absolute;
+    left: 0;
+    top: -0.24em;
+    font-family: "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6.4rem);
+    font-weight: 100;
+    line-height: 1;
+    color: rgba(167, 124, 61, 0.46);
+  }
+
+  .success-story-founder-signature {
+    position: absolute;
+    right: clamp(1.5rem, 4vw, 4.5rem);
+    bottom: clamp(3rem, 5vw, 5rem);
+    display: grid;
+    gap: 0.32rem;
+    min-width: min(72vw, 18rem);
+    padding-top: clamp(0.75rem, 1.2vw, 1rem);
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    text-align: right;
+    opacity: 0;
+    transform: translateY(0.45rem);
+    transition:
+      opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) 980ms,
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 980ms;
+  }
+
+  .success-story-founder-signature::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: clamp(2.4rem, 4vw, 3.6rem);
+    height: 1px;
+    background: linear-gradient(90deg, rgba(167, 124, 61, 0.12), rgba(167, 124, 61, 0.72));
+  }
+
+  .success-story-founder-signature span:first-child {
+    font-size: clamp(0.9rem, 1vw, 1.02rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: rgba(8, 8, 8, 0.78);
+  }
+
+  .success-story-founder-role {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.46rem;
+    font-size: clamp(0.68rem, 0.72vw, 0.76rem);
+    font-weight: 300;
+    line-height: 1.28;
+    letter-spacing: 0.035em;
+    color: rgba(8, 8, 8, 0.4);
+  }
+
+  .success-story-founder-role a {
+    display: inline-grid;
+    place-items: center;
+    width: 0.72rem;
+    height: 0.72rem;
+    color: rgba(8, 8, 8, 0.28);
+    text-decoration: none;
+    transition: color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-story-founder-role a:hover,
+  .success-story-founder-role a:focus-visible {
+    color: rgba(167, 124, 61, 0.8);
+  }
+
+  .success-story-founder-role svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .success-story-context.is-context-open .success-story-context-shield,
+  .success-story-context.is-context-open .success-story-context-top p,
+  .success-story-context.is-context-open .success-story-founder-quote,
+  .success-story-context.is-context-open .success-story-founder-signature {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .success-story-context.is-context-open .success-story-context-line {
+    opacity: 1;
+    animation: success-context-line-grow 1800ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
+  }
+
+  @keyframes success-context-line-grow {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .success-story-context-shield,
+    .success-story-context-line,
+    .success-story-context-top p,
+    .success-story-founder-quote,
+    .success-story-founder-signature {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: none;
+    }
+  }
+
+  .success-story-hero-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    min-height: 100vh;
+  }
+
+  .success-story-hero-brand {
+    display: grid;
+    place-items: center;
+    padding: clamp(6rem, 9vw, 9rem) clamp(1.5rem, 5vw, 5rem);
+  }
+
+  .success-story-hero-brand img {
+    width: clamp(15rem, 32vw, 32rem);
+    height: auto;
+    max-width: min(76vw, 100%);
+    filter: drop-shadow(0 1.5rem 3.25rem rgba(0, 0, 0, 0.32));
+  }
+
+  .success-story-hero-copy {
+    display: grid;
+    align-content: end;
+    justify-items: end;
+    gap: clamp(0.8rem, 1.4vw, 1.1rem);
+    padding: clamp(6rem, 9vw, 9rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 5.5vw, 5rem);
+    text-align: left;
+  }
+
+  .success-story-hero-copy > p,
+  .success-story-details-heading > p:not(.success-story-transition) {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.68rem, 0.78vw, 0.82rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .success-story-hero-copy > p {
+    color: rgba(244, 239, 231, 0.7);
+  }
+
+  .success-story-hero-copy h2 {
+    max-width: min(34rem, 78vw);
+    margin: 0;
+    border-top: 1px solid rgba(167, 124, 61, 0.28);
+    padding-top: clamp(0.95rem, 1.6vw, 1.25rem);
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(1.02rem, 1.35vw, 1.45rem);
+    font-weight: 300;
+    line-height: 1.42;
+    letter-spacing: 0.01em;
+    color: rgba(244, 239, 231, 0.78);
+  }
+
+  .success-story-details-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+  }
+
+  .success-story-details-heading {
+    display: grid;
+    align-content: start;
+    gap: clamp(0.9rem, 1.6vw, 1.25rem);
+    max-width: 34rem;
+  }
+
+  .success-story-details-heading > p:not(.success-story-transition) {
+    color: rgba(8, 8, 8, 0.62);
+  }
+
+  .success-story-details-heading h1 {
+    max-width: 8ch;
+    margin: 0;
+    font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+    font-size: clamp(3rem, 5.6vw, 6.45rem);
+    font-weight: 100;
+    line-height: 0.96;
+    letter-spacing: 0;
+    color: rgba(8, 8, 8, 0.88);
+  }
+
+  .success-story-profile {
+    position: relative;
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.65rem);
+    padding-top: clamp(1.35rem, 2.2vw, 1.9rem);
+  }
+
+  .success-story-summary-download {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: fit-content;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: 0.62rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.42);
+    text-decoration: none;
+    transition: color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-story-summary-download:hover,
+  .success-story-summary-download:focus-visible {
+    color: rgba(167, 124, 61, 0.82);
+  }
+
+  .success-story-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 1.8vw, 1.45rem);
+    margin: 0;
+    border-top: 1px solid rgba(8, 8, 8, 0.055);
+    padding-top: clamp(1rem, 1.6vw, 1.25rem);
+  }
+
+  .success-story-facts div {
+    display: grid;
+    gap: 0.48rem;
+    min-width: 0;
+  }
+
+  .success-story-facts dt {
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.42);
+  }
+
+  .success-story-facts dd {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(1rem, 1.12vw, 1.15rem);
+    font-weight: 300;
+    line-height: 1.45;
+    color: rgba(8, 8, 8, 0.74);
+  }
+
+  .success-story-transition {
+    max-width: min(100%, 22rem);
+    margin: clamp(0.6rem, 1.4vw, 1.1rem) 0 0;
+    border-left: 1px solid rgba(167, 124, 61, 0.34);
+    padding-left: clamp(1rem, 1.6vw, 1.35rem);
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(1.02rem, 1.2vw, 1.26rem);
+    font-weight: 300;
+    line-height: 1.42;
+    letter-spacing: 0.01em;
+    color: rgba(8, 8, 8, 0.68);
+  }
+
+  .success-story-facts a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-story-facts a:hover,
+  .success-story-facts a:focus-visible {
+    color: rgba(167, 124, 61, 0.92);
+  }
+
+  .success-story-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.6rem, 3vw, 3rem);
+    padding-top: clamp(2.25rem, 4.8vw, 4.5rem);
+  }
+
+  .success-story-proof-block {
+    display: grid;
+    align-content: start;
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+    min-width: 0;
+    color: var(--moura-black);
+  }
+
+  .success-story-proof-label {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.68rem, 0.78vw, 0.82rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(8, 8, 8, 0.46);
+  }
+
+
+  .success-story-proof-block ol {
+    display: grid;
+    gap: clamp(0.9rem, 1.5vw, 1.2rem);
+    margin: 0;
+    padding: clamp(1rem, 1.55vw, 1.25rem) 0 0;
+    list-style: none;
+    border-top: 1px solid rgba(8, 8, 8, 0.055);
+  }
+
+  .success-story-proof-block li {
+    display: grid;
+    grid-template-columns: 2.35rem minmax(0, 1fr);
+    gap: clamp(0.75rem, 1.3vw, 1rem);
+    margin: 0;
+    padding: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.94rem, 1.02vw, 1.06rem);
+    font-weight: 300;
+    line-height: 1.48;
+    color: rgba(8, 8, 8, 0.68);
+  }
+
+  .success-story-proof-block li span {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    letter-spacing: 0.18em;
+    color: rgba(8, 8, 8, 0.32);
+  }
+
+  .success-story-proof-block--gold .success-story-proof-label,
+  .success-story-proof-block--gold li span {
+    color: rgba(167, 124, 61, 0.78);
+  }
+
+  .success-story-proof-block--gold ol {
+    border-color: rgba(167, 124, 61, 0.1);
+  }
+
+
+  @media (max-width: 1220px) {
+  .success-story-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .success-story-details-shell,
+    .success-story-hero-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .success-story-hero-brand {
+      min-height: 42vh;
+      padding-bottom: 2rem;
+    }
+
+    .success-story-hero-copy {
+      align-content: end;
+      min-height: 58vh;
+      padding-top: 2rem;
+    }
+
+    .success-story-hero-copy h2 {
+      max-width: min(34rem, 82vw);
+    }
+
+    .success-story-proof-grid {
+      grid-template-columns: 1fr;
+    }
+
+  }
+
+  @media (max-width: 760px) {
+    .success-story-stack,
+    .success-story-context-stack,
+    .success-story-next-stack,
+    .success-story-details,
+    .success-story-hero,
+    .success-story-hero-shell,
+    .success-story-process {
+      min-height: auto;
+    }
+
+    .success-story-stack,
+    .success-story-context-stack,
+    .success-story-next-stack,
+  /style>

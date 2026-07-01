@@ -4,6 +4,7 @@
   let open = $state(false);
   let lightSurface = $state(false);
   let darkSurface = $state(true);
+  let logoLightSurface = $state(false);
   let logoLink: HTMLAnchorElement;
   let menuButton: HTMLButtonElement;
 
@@ -58,11 +59,12 @@
       const menuBox = menuButton.getBoundingClientRect();
       const logoSurface = getSurface(logoBox.left + logoBox.width / 2, logoBox.top + logoBox.height / 2);
       const menuSurface = getSurface(menuBox.left + menuBox.width / 2, menuBox.top + menuBox.height / 2);
-      const surface = menuSurface || logoSurface;
-      const navSurface = surface?.dataset.navSurface;
+      const menuNavSurface = (menuSurface || logoSurface)?.dataset.navSurface;
+      const logoNavSurface = (logoSurface || menuSurface)?.dataset.navSurface;
 
-      darkSurface = navSurface !== 'light';
-      lightSurface = navSurface === 'light';
+      darkSurface = menuNavSurface !== 'light';
+      lightSurface = menuNavSurface === 'light';
+      logoLightSurface = logoNavSurface === 'light';
     };
 
     const requestThemeUpdate = () => {
@@ -81,7 +83,7 @@
     };
   });
 
-  const darkMode = $derived(open || lightSurface);
+  const darkMode = $derived(open || logoLightSurface);
   const lightMode = $derived(!open && darkSurface);
   const logoSrc = $derived(darkMode ? '/images/logo/main_logo_dark.svg' : '/images/logo/main_logo_silver.svg');
 
