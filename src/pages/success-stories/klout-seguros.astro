@@ -422,7 +422,7 @@ const benefits = [
   .success-story-next-stack {
     position: relative;
     z-index: 5;
-    height: 200vh;
+    height: max(310vh, 118rem);
     margin-top: -100vh;
     background: transparent;
   }
@@ -441,7 +441,7 @@ const benefits = [
     inset-inline: 0;
     top: 100vh;
     z-index: 2;
-    min-height: 100vh;
+    min-height: max(210vh, 86rem);
     overflow: visible;
     background: var(--moura-paper);
     box-shadow: 0 -1px 0 rgba(8, 8, 8, 0.045);
@@ -573,10 +573,13 @@ const benefits = [
   }
 
   .success-story-next {
+    --success-story-next-height: max(210vh, 86rem);
+    --success-story-next-y-pad: clamp(10.5rem, 14.5vw, 14.5rem);
     position: relative;
     display: grid;
-    min-height: 100vh;
+    min-height: var(--success-story-next-height);
     align-items: start;
+    overflow: visible;
     background: var(--moura-paper);
     color: var(--moura-black);
     padding: clamp(6rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
@@ -584,9 +587,13 @@ const benefits = [
 
   .success-story-next-shell {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 39rem) minmax(18rem, 1fr);
+    align-items: center;
+    gap: clamp(4rem, 8vw, 8rem);
     width: 100%;
     max-width: 88rem;
-    min-height: calc(100vh - clamp(10.5rem, 14.5vw, 14.5rem));
+    min-height: calc(var(--success-story-next-height) - var(--success-story-next-y-pad));
     margin-inline: auto;
   }
 
@@ -602,11 +609,15 @@ const benefits = [
   }
 
   .success-story-next-copy {
+    position: relative;
+    z-index: 2;
     display: grid;
+    align-self: end;
     align-content: center;
     gap: clamp(1.15rem, 1.8vw, 1.6rem);
     width: min(100%, 39rem);
-    min-height: inherit;
+    min-height: auto;
+    margin-bottom: calc(32rem + clamp(1.5rem, 3vw, 3rem));
   }
 
   .success-story-next-copy p {
@@ -624,7 +635,7 @@ const benefits = [
     display: grid;
     gap: clamp(0.8rem, 1.35vw, 1.15rem);
     max-width: min(100%, 34rem);
-    margin: clamp(5.6rem, 7vw, 7rem) 0 0;
+    margin: calc(clamp(8.2rem, 10.2vw, 10.4rem) - 4rem) 0 0;
     padding-left: clamp(1.35rem, 2vw, 1.8rem);
   }
 
@@ -656,17 +667,17 @@ const benefits = [
   }
 
   .success-story-bridge-image {
-    position: absolute;
+    position: relative;
     z-index: 1;
-    right: clamp(1.5rem, 4vw, 4.5rem);
-    top: 90%;
-    width: min(34vw, 28rem);
+    justify-self: end;
+    align-self: center;
+    width: min(36vw, 32rem);
     aspect-ratio: 751 / 1536;
     height: auto;
     margin: 0;
     overflow: visible;
-    transform: translateY(-50%);
     background: rgba(8, 8, 8, 0.04);
+    pointer-events: none;
   }
 
   .success-story-bridge-image img {
@@ -689,7 +700,7 @@ const benefits = [
     top: 0;
     z-index: 0;
     height: 100vh;
-    overflow: hidden;
+    overflow: visible;
     background: var(--moura-paper);
   }
 
@@ -711,10 +722,10 @@ const benefits = [
     min-height: 100vh;
     height: 100vh;
     align-items: start;
-    overflow: hidden;
+    overflow: visible;
     background: var(--moura-paper);
     color: var(--moura-black);
-    padding: clamp(4.2rem, 5.7vw, 5.9rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
+    padding: clamp(3.9rem, 5vw, 5.25rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
   }
 
   .success-story-process-shell {
@@ -731,6 +742,7 @@ const benefits = [
     display: grid;
     gap: clamp(1.15rem, 1.8vw, 1.6rem);
     width: min(100%, 39rem);
+    transform: translateY(-40.3rem);
   }
 
   .success-story-process-copy p,
@@ -1593,6 +1605,15 @@ const benefits = [
       margin-top: 2.5rem;
     }
 
+    .success-story-next-copy {
+      align-self: auto;
+      margin-bottom: 0;
+    }
+
+    .success-story-process-copy {
+      transform: none;
+    }
+
     .success-story-founder-quote p,
     .success-story-next-copy p,
     .success-story-process-copy p,
@@ -1614,9 +1635,16 @@ const benefits = [
       top: auto;
       right: auto;
       width: min(100%, 24rem);
+      height: auto;
       aspect-ratio: 751 / 1536;
       justify-self: end;
+      overflow: visible;
       transform: none;
+    }
+
+    .success-story-bridge-image img {
+      width: 100%;
+      height: auto;
     }
 
     .success-story-challenge-copy,
