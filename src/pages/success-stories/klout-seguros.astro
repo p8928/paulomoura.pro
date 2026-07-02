@@ -59,7 +59,10 @@ const benefits = [
         const rect = stack.getBoundingClientRect();
         const scrollable = Math.max(rect.height - window.innerHeight, 1);
         const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-        stack.style.setProperty('--challenge-slide-x', `${(1 - progress) * 110}%`);
+        const cacProgress = Math.min(Math.max(progress / 0.46, 0), 1);
+        const blankProgress = Math.min(Math.max((progress - 0.56) / 0.44, 0), 1);
+        stack.style.setProperty('--challenge-cac-slide-x', `${(1 - cacProgress) * 110}%`);
+        stack.style.setProperty('--challenge-blank-slide-x', `${(1 - blankProgress) * 110}%`);
         window.requestAnimationFrame(update);
       };
 
@@ -132,9 +135,10 @@ const benefits = [
         </div>
 
         <a class="success-story-hs-insignia" href="/m-high-standards-klout/" aria-label="Ver validação HS - High Standards da Klout Seguros">
+          <span class="success-story-hs-insignia-kicker">verificação</span>
           <strong>HS</strong>
           <i aria-hidden="true"></i>
-          <span>High<br />Standards</span>
+          <span class="success-story-hs-insignia-label">High<br />Standards</span>
         </a>
       </section>
     </div>
@@ -157,7 +161,7 @@ const benefits = [
           <div class="success-story-hero-copy">
             <p class="success-story-hero-kicker">História de sucesso</p>
             <p class="success-story-hero-deck">
-              Da concentração em links patrocinados e redes sociais à presença digital que valida confiança para conversão de leads qualificados e redução do custo de aquisição.
+              Da estratégia concentrada em links patrocinados e redes sociais à presença digital que valida confiança para conversão de leads qualificados e redução do custo de aquisição.
             </p>
           </div>
         </div>
@@ -233,7 +237,7 @@ const benefits = [
               Prazos longos para tarefas simples, uso massivo de inteligência artificial no trabalho criativo e visão generalista ditando as entregas, sintomas comuns de serviços baseados em volume de projetos, sinalizaram uma quebra de expectativas.
             </p>
             <blockquote class="success-story-next-quote">
-              <p>“A gente buscava por uma solução personalizada para levar a nossa mensagem ao mercado, e percebemos que isso exigia um outro tipo de parceria”</p>
+              <p>“A gente buscava por uma solução personalizada para levar a nossa mensagem ao mercado, e percebemos que isso exigia um outro tipo de parceria.”</p>
               <footer>Kennedy Souza</footer>
             </blockquote>
           </div>
@@ -259,7 +263,7 @@ const benefits = [
           <div class="success-story-process-shell">
             <div class="success-story-process-copy">
               <p>
-                Contextos como o da Klout sugerem uma direção de presença digital com proximidade em todas as etapas. A natureza das agências, mesmo aquelas que prometem personalização, contraria a prática por envolver muitas pessoas em múltiplos projetos cujos processos em si são distantes do cliente.
+                Contextos como o da Klout sugerem uma direção de presença digital com proximidade em todas as etapas. A natureza das agências, mesmo aquelas que prometem personalização, contraria a prática por envolver muitas pessoas em múltiplos projetos cujos processos em si ocorrem distantes do cliente.
               </p>
               <p>
                 A Klout precisava ser lida, escutada e interpretada por quem tenha domínio de todos os fundamentos e disciplinas para redirecionar o branding, a comunicação e o framework tecnológico em conformidade com o digital moderno.
@@ -390,6 +394,66 @@ const benefits = [
                   </div>
                 </div>
               </section>
+
+              <section class="success-story-cac-slide success-story-cac-slide--blank" aria-label="Consistência comunicacional da Klout Seguros">
+                <div class="success-story-consistency-shell">
+                  <div class="success-story-consistency-copy">
+                    <p>
+                      A efetividade estratégica exige uma <strong>formulação de branding que revele a visão, os valores e as características do negócio</strong>, incluindo as suas operações. Sem esse cuidado, a comunicação se torna genérica ou fictícia, comprometendo a credibilidade em um momento decisivo.
+                    </p>
+                    <p>
+                      Paralelamente à construção do branding, devem ser executados dois sub-processos: reformulação do site e consistência comunicacional. Sites, redes sociais e quaisquer outros perfis da empresa precisam incorporar a marca atualizada.
+                    </p>
+                    <p>
+                      Mesmo visando resultados praticamente imediatos, cada ação cumpre um papel em longo prazo ao preparar a comunicação da Klout para aquilo que exige tempo, como a geração de leads qualificados nativamente do orgânico.
+                    </p>
+                  </div>
+
+                  <figure class="success-story-knowledge-graph" aria-label="Grafo de consistência da presença digital da Klout">
+                    <svg viewBox="0 0 760 560" role="img" aria-labelledby="knowledge-graph-title knowledge-graph-desc">
+                      <title id="knowledge-graph-title">Knowledge graph de consistência comunicacional</title>
+                      <desc id="knowledge-graph-desc">A Klout ocupa o centro de um sistema conectado por branding, site, Google Business Profile, redes sociais, anúncios e conteúdo orgânico.</desc>
+                      <g class="knowledge-lines">
+                        <path d="M380 280 L172 132"></path>
+                        <path d="M380 280 L590 122"></path>
+                        <path d="M380 280 L642 300"></path>
+                        <path d="M380 280 L560 438"></path>
+                        <path d="M380 280 L238 454"></path>
+                        <path d="M380 280 L120 320"></path>
+                        <path d="M172 132 C286 86 452 78 590 122"></path>
+                        <path d="M120 320 C190 448 398 508 560 438"></path>
+                        <path d="M590 122 C666 174 692 238 642 300"></path>
+                      </g>
+                      <g class="knowledge-node knowledge-node--brand" transform="translate(380 280)">
+                        <circle r="70"></circle>
+                        <circle r="44"></circle>
+                      </g>
+                      <g class="knowledge-node" transform="translate(172 132)"><circle r="41"></circle><text y="5">Branding</text></g>
+                      <g class="knowledge-node" transform="translate(590 122)"><circle r="41"></circle><text y="5">Site</text></g>
+                      <g class="knowledge-node" transform="translate(642 300)"><circle r="41"></circle><text y="-2">GBP</text><text y="12">Google</text></g>
+                      <g class="knowledge-node" transform="translate(560 438)"><circle r="41"></circle><text y="-2">Redes</text><text y="12">sociais</text></g>
+                      <g class="knowledge-node" transform="translate(238 454)"><circle r="41"></circle><text y="5">Orgânico</text></g>
+                      <g class="knowledge-node" transform="translate(120 320)"><circle r="41"></circle><text y="5">Anúncios</text></g>
+                      <g class="knowledge-microcopy">
+                        <text x="226" y="90">visão</text>
+                        <text x="506" y="76">performance</text>
+                        <text x="646" y="374">verificação</text>
+                        <text x="412" y="490">autoridade</text>
+                        <text x="78" y="388">confiança</text>
+                        <text x="104" y="206">identidade</text>
+                      </g>
+                    </svg>
+                    <img
+                      src="/images/partners/klout/logos/klout-shield_dark__paulomoura-pro.webp"
+                      alt=""
+                      width="221"
+                      height="297"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                </div>
+              </section>
             </div>
           </section>
         </div>
@@ -406,7 +470,10 @@ const benefits = [
           const rect = stack.getBoundingClientRect();
           const scrollable = Math.max(rect.height - window.innerHeight, 1);
           const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-          stack.style.setProperty('--challenge-slide-x', `${(1 - progress) * 110}%`);
+          const cacProgress = Math.min(Math.max(progress / 0.46, 0), 1);
+          const blankProgress = Math.min(Math.max((progress - 0.56) / 0.44, 0), 1);
+          stack.style.setProperty('--challenge-cac-slide-x', `${(1 - cacProgress) * 110}%`);
+          stack.style.setProperty('--challenge-blank-slide-x', `${(1 - blankProgress) * 110}%`);
         };
 
         update();
@@ -701,20 +768,32 @@ const benefits = [
     bottom: clamp(22rem, 43vh, 25rem);
   }
 
-  .success-story-hs-insignia span {
+  .success-story-hs-insignia-label,
+  .success-story-hs-insignia-kicker {
     position: relative;
     z-index: 1;
     display: block;
     font-family: "Neue Haas Display", "Outfit", sans-serif;
-    font-size: clamp(0.48rem, 0.58vw, 0.6rem);
     font-weight: 300;
-    line-height: 1.16;
-    letter-spacing: 0.24em;
     text-align: center;
     text-transform: uppercase;
-    color: rgba(8, 8, 8, 0.46);
     transform: translateZ(0);
     backface-visibility: hidden;
+  }
+
+  .success-story-hs-insignia-label {
+    font-size: clamp(0.48rem, 0.58vw, 0.6rem);
+    line-height: 1.16;
+    letter-spacing: 0.24em;
+    color: rgba(8, 8, 8, 0.46);
+  }
+
+  .success-story-hs-insignia-kicker {
+    margin-bottom: clamp(0.04rem, 0.18vw, 0.12rem);
+    font-size: clamp(0.44rem, 0.5vw, 0.52rem);
+    line-height: 1;
+    letter-spacing: 0.22em;
+    color: rgba(8, 8, 8, 0.32);
   }
 
   .success-story-context {
@@ -862,9 +941,10 @@ const benefits = [
   }
 
   .success-story-process-vertical-stack {
+    --challenge-sequence-height: 320vh;
     position: relative;
     z-index: 6;
-    height: calc(220vh + 30.3rem);
+    height: calc(var(--challenge-sequence-height) + 30.3rem);
     margin-top: -40.3rem;
     background: transparent;
   }
@@ -883,7 +963,7 @@ const benefits = [
     inset-inline: 0;
     top: 30.3rem;
     z-index: 2;
-    min-height: 220vh;
+    min-height: var(--challenge-sequence-height);
     overflow: visible;
     background: var(--moura-paper);
     box-shadow: 0 -1px 0 rgba(8, 8, 8, 0.045);
@@ -935,10 +1015,11 @@ const benefits = [
   }
 
   .success-story-challenge-stack {
-    --challenge-slide-x: 110%;
+    --challenge-cac-slide-x: 110%;
+    --challenge-blank-slide-x: 110%;
     position: relative;
     z-index: 4;
-    height: 220vh;
+    height: var(--challenge-sequence-height);
     background: var(--moura-paper);
   }
 
@@ -1023,8 +1104,120 @@ const benefits = [
     background: var(--moura-paper);
     padding: var(--challenge-pin-pad-top) var(--challenge-pin-pad-inline) var(--challenge-pin-pad-bottom);
     box-shadow: -1px 0 0 rgba(8, 8, 8, 0.055);
-    transform: translateX(var(--challenge-slide-x, 100%));
+    transform: translateX(var(--challenge-cac-slide-x, 100%));
     will-change: transform;
+  }
+
+  .success-story-cac-slide--blank {
+    z-index: 3;
+    background: var(--moura-paper);
+    transform: translateX(var(--challenge-blank-slide-x, 100%));
+  }
+
+  .success-story-consistency-shell {
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.48fr) minmax(0, 0.72fr);
+    align-items: center;
+    gap: clamp(4rem, 7vw, 8rem);
+    width: 100%;
+    max-width: 92rem;
+    height: 100%;
+    min-height: calc(100vh - var(--challenge-pin-pad-top) - var(--challenge-pin-pad-bottom));
+    margin-inline: auto;
+  }
+
+  .success-story-consistency-copy {
+    display: grid;
+    gap: clamp(1.15rem, 1.75vw, 1.55rem);
+    width: min(100%, 36rem);
+  }
+
+  .success-story-consistency-copy p {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
+    font-weight: 300;
+    line-height: 1.52;
+    letter-spacing: 0.01em;
+    color: rgba(8, 8, 8, 0.64);
+  }
+
+  .success-story-knowledge-graph {
+    position: relative;
+    justify-self: end;
+    width: min(49vw, 44rem);
+    margin: 0;
+    aspect-ratio: 760 / 560;
+  }
+
+  .success-story-knowledge-graph svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .success-story-knowledge-graph img {
+    position: absolute;
+    left: calc(50% + 0.02rem);
+    top: 50%;
+    width: clamp(2.8rem, 5.1vw, 4.7rem);
+    height: auto;
+    opacity: 0.9;
+    transform: translate(-50%, -50%);
+  }
+
+  .success-story-knowledge-graph .knowledge-lines path {
+    fill: none;
+    stroke: rgba(167, 124, 61, 0.3);
+    stroke-width: 1;
+    stroke-dasharray: 6 8;
+  }
+
+  .success-story-knowledge-graph .knowledge-lines path:nth-child(7),
+  .success-story-knowledge-graph .knowledge-lines path:nth-child(8),
+  .success-story-knowledge-graph .knowledge-lines path:nth-child(9) {
+    stroke: rgba(167, 124, 61, 0.14);
+  }
+
+  .success-story-knowledge-graph .knowledge-node circle {
+    fill: rgba(248, 246, 241, 0.78);
+    stroke: rgba(167, 124, 61, 0.32);
+    stroke-width: 1;
+  }
+
+  .success-story-knowledge-graph .knowledge-node--brand circle:first-child {
+    fill: rgba(167, 124, 61, 0.045);
+    stroke: rgba(167, 124, 61, 0.18);
+  }
+
+  .success-story-knowledge-graph .knowledge-node--brand circle:last-child {
+    fill: rgba(248, 246, 241, 0.92);
+    stroke: rgba(167, 124, 61, 0.3);
+  }
+
+  .success-story-knowledge-graph text {
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    text-anchor: middle;
+  }
+
+  .success-story-knowledge-graph .knowledge-node text {
+    font-size: 0.76rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    fill: rgba(8, 8, 8, 0.5);
+  }
+
+  .success-story-knowledge-graph .knowledge-microcopy text {
+    font-size: 0.66rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    fill: rgba(167, 124, 61, 0.46);
   }
 
   .success-story-cac-shell {
@@ -1554,6 +1747,7 @@ const benefits = [
     align-content: start;
     gap: clamp(0.9rem, 1.6vw, 1.25rem);
     max-width: 34rem;
+    transform: translateY(clamp(2rem, 4.5vh, 3.25rem));
   }
 
   .success-story-details-heading > p:not(.success-story-transition) {
@@ -1859,6 +2053,10 @@ const benefits = [
       min-height: auto;
     }
 
+    .success-story-details-heading {
+      transform: none;
+    }
+
     .success-story-context-top {
       grid-template-columns: auto minmax(3rem, 1fr);
       gap: 1.1rem;
@@ -1945,6 +2143,31 @@ const benefits = [
       overflow: visible;
       padding: 0;
       box-shadow: none;
+    }
+
+    .success-story-cac-slide--blank {
+      display: none;
+    }
+
+    .success-story-consistency-shell {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      height: auto;
+      min-height: auto;
+    }
+
+    .success-story-consistency-copy {
+      width: min(100%, 39rem);
+    }
+
+    .success-story-consistency-copy p {
+      font-size: clamp(0.98rem, 4vw, 1.14rem);
+      line-height: 1.52;
+    }
+
+    .success-story-knowledge-graph {
+      justify-self: center;
+      width: min(100%, 34rem);
     }
 
     .success-story-cac-shell {
