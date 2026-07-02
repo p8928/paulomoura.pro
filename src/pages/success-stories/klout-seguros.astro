@@ -93,7 +93,7 @@ const benefits = [
           </header>
 
           <div class="success-story-profile" aria-label="Informações do projeto">
-            <a class="success-story-summary-download" href="#">Download do resumo em PDF</a>
+            <a class="success-story-summary-download" href="#">Download do resumo executivo em PDF</a>
             <dl class="success-story-facts">
               <div>
                 <dt>Nome</dt>
@@ -141,6 +141,7 @@ const benefits = [
 
     <div class="success-story-hero-layer">
       <section class="success-story-hero" data-nav-surface="dark" aria-labelledby="success-story-hero-title">
+        <h1 id="success-story-hero-title" class="success-story-sr-only">História de sucesso: Klout Seguros</h1>
         <div class="success-story-hero-shell">
           <div class="success-story-hero-brand" aria-label="Cliente em destaque">
             <img
@@ -154,10 +155,10 @@ const benefits = [
           </div>
 
           <div class="success-story-hero-copy">
-            <p>História de sucesso</p>
-            <h2 id="success-story-hero-title">
-              Da presença limitada a links patrocinados e redes sociais à presença digital que gera leads qualificados organicamente e valida confiança para tráfego pago de terceiros.
-            </h2>
+            <p class="success-story-hero-kicker">História de sucesso</p>
+            <p class="success-story-hero-deck">
+              Da concentração em links patrocinados e redes sociais à presença digital que valida confiança para conversão de leads qualificados e redução do custo de aquisição.
+            </p>
           </div>
         </div>
       </section>
@@ -281,9 +282,69 @@ const benefits = [
                   A consultoria sofisticada coloca o serviço da Klout em posição distinta de corretoras. A mesma distinção se aplica ao perfil do cliente: ticket médio elevado, acesso a hospitais, clínicas e laboratórios de primeira linha, e decisão mais calculada — o que passa muito pela transmissão de confiança.
                 </p>
                 <p>
-                  Em curto prazo, fazer da presença digital uma validadora de confiabilidade é mais importante do que mirar a geração de tráfego orgânico porque as campanhas de anúncios já eram bem executadas pela equipe. Então a redução de CAC inicialmente partiria do aumento de eficiência dos links patrocinados.
+                  Em curto prazo, fazer da presença digital uma validadora de confiabilidade é mais importante do que mirar a geração de tráfego orgânico porque a base para resultados eram anúncios que já geravam cliques. É dessa fonte que a redução de CAC teria seu início.
                 </p>
               </div>
+
+              <figure class="success-story-challenge-art" aria-hidden="true">
+                <svg
+                  width="280"
+                  height="420"
+                  viewBox="0 0 280 420"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <radialGradient id="klout-ad-vignette" cx="50%" cy="44%" r="72%">
+                      <stop offset="0%" stop-color="#2a2a2a" />
+                      <stop offset="100%" stop-color="#101010" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="280" height="420" rx="14" fill="#0e0e0e" />
+                  <rect x="1" y="1" width="278" height="418" rx="13.5" stroke="white" stroke-opacity="0.12" stroke-width="0.5" />
+                  <rect x="18" y="18" width="244" height="384" rx="6" stroke="white" stroke-opacity="0.08" stroke-width="0.35" />
+                  <rect x="22" y="22" width="236" height="210" rx="3" fill="url(#klout-ad-vignette)" />
+                  <line x1="22" y1="22" x2="258" y2="232" stroke="white" stroke-opacity="0.055" stroke-width="0.4" />
+                  <line x1="258" y1="22" x2="22" y2="232" stroke="white" stroke-opacity="0.055" stroke-width="0.4" />
+                  <path d="M22 30V22H30" stroke="white" stroke-opacity="0.28" stroke-width="0.8" />
+                  <path d="M250 22H258V30" stroke="white" stroke-opacity="0.28" stroke-width="0.8" />
+                  <path d="M22 224V232H30" stroke="white" stroke-opacity="0.28" stroke-width="0.8" />
+                  <path d="M250 232H258V224" stroke="white" stroke-opacity="0.28" stroke-width="0.8" />
+                  <image
+                    href="/images/partners/klout/logos/klout-shield_light.webp"
+                    x="76"
+                    y="43"
+                    width="128"
+                    height="172"
+                    preserveAspectRatio="xMidYMid meet"
+                    opacity="0.9"
+                  />
+                  <line x1="22" y1="250" x2="258" y2="250" stroke="white" stroke-opacity="0.2" stroke-width="0.4" />
+                  <text
+                    x="147"
+                    y="355"
+                    text-anchor="middle"
+                    font-family="'Outfit', 'Neue Haas Display', 'Avenir Next', sans-serif"
+                    font-weight="400"
+                    font-size="70"
+                    letter-spacing="18"
+                    fill="#E3E3E3"
+                    fill-opacity="0.92"
+                  >ADS</text>
+                  <text
+                    x="142"
+                    y="396"
+                    text-anchor="middle"
+                    font-family="'Outfit', 'Neue Haas Display', 'Avenir Next', sans-serif"
+                    font-style="normal"
+                    font-weight="300"
+                    font-size="7.8"
+                    letter-spacing="4.8"
+                    fill="#A77C3D"
+                    fill-opacity="0.66"
+                  >ADVERTISEMENT</text>
+                </svg>
+              </figure>
 
               <section class="success-story-cac-slide" aria-labelledby="success-story-cac-title">
                 <div class="success-story-cac-shell">
@@ -359,10 +420,97 @@ const benefits = [
         window.setInterval(update, 50);
       };
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', activateChallengeSlide, { once: true });
-      } else {
+      const activateBridgePin = () => {
+        const bridge = document.querySelector('.success-story-bridge-image');
+        const challengeLayer = document.querySelector('.success-story-challenge-layer');
+        if (!(bridge instanceof HTMLElement) || !(challengeLayer instanceof HTMLElement)) return;
+
+        const mobileQuery = window.matchMedia('(max-width: 760px)');
+        let metrics = null;
+        let ticking = false;
+
+        const clearPin = () => {
+          bridge.classList.remove('is-bridge-fixed');
+          bridge.style.removeProperty('position');
+          bridge.style.removeProperty('top');
+          bridge.style.removeProperty('right');
+          bridge.style.removeProperty('left');
+          bridge.style.removeProperty('width');
+          bridge.style.removeProperty('z-index');
+        };
+
+        const measure = () => {
+          clearPin();
+          if (mobileQuery.matches) {
+            metrics = null;
+            return;
+          }
+
+          const bridgeRect = bridge.getBoundingClientRect();
+          const challengeRect = challengeLayer.getBoundingClientRect();
+          const lockTop = Math.min((window.innerHeight - bridgeRect.height) / 2, 96);
+
+          metrics = {
+            start: bridgeRect.top + window.scrollY - lockTop,
+            end: challengeRect.top + window.scrollY,
+            top: lockTop,
+            left: bridgeRect.left + window.scrollX,
+            width: bridgeRect.width,
+          };
+        };
+
+        const update = () => {
+          ticking = false;
+          if (!metrics || mobileQuery.matches) {
+            clearPin();
+            return;
+          }
+
+          const shouldPin = window.scrollY >= metrics.start && window.scrollY < metrics.end;
+          if (!shouldPin) {
+            clearPin();
+            return;
+          }
+
+          bridge.style.position = 'fixed';
+          bridge.style.top = `${metrics.top}px`;
+          bridge.style.right = 'auto';
+          bridge.style.left = `${metrics.left}px`;
+          bridge.style.width = `${metrics.width}px`;
+          bridge.style.zIndex = '1';
+          bridge.classList.add('is-bridge-fixed');
+        };
+
+        const requestUpdate = () => {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(update);
+        };
+
+        const refresh = () => {
+          measure();
+          update();
+        };
+
+        refresh();
+        window.addEventListener('load', refresh, { once: true });
+        window.setTimeout(refresh, 250);
+        window.setTimeout(refresh, 900);
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', refresh);
+        window.setInterval(update, 50);
+        mobileQuery.addEventListener('change', refresh);
+      };
+
+      const activate = () => {
         activateChallengeSlide();
+        activateBridgePin();
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', activate, { once: true });
+      } else {
+        activate();
       }
     })();
   </script>
@@ -399,6 +547,7 @@ const benefits = [
     height: 200vh;
     margin-top: -200vh;
     background: transparent;
+    pointer-events: none;
   }
 
   .success-story-context-base {
@@ -417,6 +566,7 @@ const benefits = [
     z-index: 2;
     min-height: 100vh;
     background: var(--moura-paper);
+    pointer-events: auto;
   }
 
   .success-story-next-stack {
@@ -425,6 +575,7 @@ const benefits = [
     height: max(310vh, 118rem);
     margin-top: -100vh;
     background: transparent;
+    pointer-events: none;
   }
 
   .success-story-next-base {
@@ -445,6 +596,7 @@ const benefits = [
     overflow: visible;
     background: var(--moura-paper);
     box-shadow: 0 -1px 0 rgba(8, 8, 8, 0.045);
+    pointer-events: auto;
   }
 
   .success-story-hero {
@@ -484,6 +636,9 @@ const benefits = [
     width: clamp(5rem, 6.7vw, 6.8rem);
     padding: clamp(0.62rem, 1.15vw, 0.9rem) clamp(0.48rem, 0.86vw, 0.72rem);
     text-decoration: none;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform, opacity;
     transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -493,8 +648,11 @@ const benefits = [
     position: absolute;
     width: clamp(1.15rem, 1.9vw, 1.75rem);
     height: clamp(1.15rem, 1.9vw, 1.75rem);
+    z-index: 0;
     pointer-events: none;
     opacity: 0.72;
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
 
   .success-story-hs-insignia::before {
@@ -521,6 +679,8 @@ const benefits = [
     line-height: 0.9;
     letter-spacing: -0.05em;
     color: rgba(8, 8, 8, 0.78);
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
 
   .success-story-hs-insignia i {
@@ -528,15 +688,22 @@ const benefits = [
     z-index: 1;
     display: block;
     width: clamp(1.25rem, 2.25vw, 2rem);
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(167, 124, 61, 0.86), transparent);
-    box-shadow: 0 0 10px rgba(167, 124, 61, 0.28);
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(220, 38, 38, 0.88), transparent);
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.34);
+    transform: translateZ(0) scaleY(0.5);
+    transform-origin: center;
+    backface-visibility: hidden;
   }
 
   .success-story-hs-insignia:hover,
   .success-story-hs-insignia:focus-visible {
     opacity: 0.78;
-    transform: translateY(-1px);
+    transform: translate3d(0, -1px, 0);
+  }
+
+  :global(body:has(.cookie-consent:not([hidden]))) .success-story-hs-insignia {
+    bottom: clamp(22rem, 43vh, 25rem);
   }
 
   .success-story-hs-insignia span {
@@ -551,6 +718,8 @@ const benefits = [
     text-align: center;
     text-transform: uppercase;
     color: rgba(8, 8, 8, 0.46);
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
 
   .success-story-context {
@@ -688,11 +857,21 @@ const benefits = [
     filter: saturate(0.14) contrast(0.92) brightness(1.04);
   }
 
+  .success-story-bridge-image.is-bridge-fixed {
+    position: fixed;
+    top: var(--bridge-pin-top, 0px);
+    right: auto;
+    left: var(--bridge-pin-left, auto);
+    width: var(--bridge-pin-width, min(36vw, 32rem));
+    z-index: 1;
+  }
+
   .success-story-process-vertical-stack {
     position: relative;
     z-index: 6;
-    height: 320vh;
-    background: var(--moura-paper);
+    height: calc(220vh + 30.3rem);
+    margin-top: -40.3rem;
+    background: transparent;
   }
 
   .success-story-process-base {
@@ -701,13 +880,13 @@ const benefits = [
     z-index: 0;
     height: 100vh;
     overflow: visible;
-    background: var(--moura-paper);
+    background: transparent;
   }
 
   .success-story-challenge-layer {
     position: absolute;
     inset-inline: 0;
-    top: 100vh;
+    top: 30.3rem;
     z-index: 2;
     min-height: 220vh;
     overflow: visible;
@@ -723,7 +902,7 @@ const benefits = [
     height: 100vh;
     align-items: start;
     overflow: visible;
-    background: var(--moura-paper);
+    background: transparent;
     color: var(--moura-black);
     padding: clamp(3.9rem, 5vw, 5.25rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
   }
@@ -742,7 +921,6 @@ const benefits = [
     display: grid;
     gap: clamp(1.15rem, 1.8vw, 1.6rem);
     width: min(100%, 39rem);
-    transform: translateY(-40.3rem);
   }
 
   .success-story-process-copy p,
@@ -770,6 +948,9 @@ const benefits = [
   }
 
   .success-story-challenge-pin {
+    --challenge-pin-pad-top: clamp(6rem, 8vw, 8rem);
+    --challenge-pin-pad-inline: clamp(1.5rem, 4vw, 4.5rem);
+    --challenge-pin-pad-bottom: clamp(4.5rem, 6.5vw, 6.5rem);
     position: sticky;
     top: 0;
     display: grid;
@@ -779,14 +960,14 @@ const benefits = [
     overflow: hidden;
     background: var(--moura-paper);
     color: var(--moura-black);
-    padding: clamp(6rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem) clamp(4.5rem, 6.5vw, 6.5rem);
+    padding: var(--challenge-pin-pad-top) var(--challenge-pin-pad-inline) var(--challenge-pin-pad-bottom);
   }
 
   .success-story-challenge-shell {
     position: relative;
     width: 100%;
     max-width: 88rem;
-    min-height: calc(100vh - clamp(10.5rem, 14.5vw, 14.5rem));
+    min-height: calc(100vh - var(--challenge-pin-pad-top) - var(--challenge-pin-pad-bottom));
     margin-inline: auto;
   }
 
@@ -812,15 +993,40 @@ const benefits = [
     color: rgba(8, 8, 8, 0.46);
   }
 
+  .success-story-challenge-art {
+    position: absolute;
+    top: 50%;
+    right: clamp(0rem, 4.6vw, 4rem);
+    z-index: 0;
+    width: min(30vw, 23rem);
+    margin: 0;
+    pointer-events: none;
+    opacity: 0.94;
+    transform: translateY(-50%);
+  }
+
+  .success-story-challenge-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 2.35rem 3.4rem rgba(8, 8, 8, 0.15));
+  }
+
   .success-story-cac-slide {
     position: absolute;
-    inset: 0;
+    top: calc(-1 * var(--challenge-pin-pad-top));
+    right: calc((100vw - 100%) / -2);
+    bottom: calc(-1 * var(--challenge-pin-pad-bottom));
+    left: calc((100vw - 100%) / -2);
     z-index: 2;
+    box-sizing: border-box;
     display: grid;
-    min-height: 100%;
+    min-height: 100vh;
     align-items: center;
     overflow: hidden;
     background: var(--moura-paper);
+    padding: var(--challenge-pin-pad-top) var(--challenge-pin-pad-inline) var(--challenge-pin-pad-bottom);
     box-shadow: -1px 0 0 rgba(8, 8, 8, 0.055);
     transform: translateX(var(--challenge-slide-x, 100%));
     will-change: transform;
@@ -1254,7 +1460,19 @@ const benefits = [
     text-align: left;
   }
 
-  .success-story-hero-copy > p,
+  .success-story-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .success-story-hero-kicker,
   .success-story-details-heading > p:not(.success-story-transition) {
     margin: 0;
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
@@ -1265,11 +1483,11 @@ const benefits = [
     text-transform: uppercase;
   }
 
-  .success-story-hero-copy > p {
+  .success-story-hero-kicker {
     color: rgba(244, 239, 231, 0.7);
   }
 
-  .success-story-hero-copy h2 {
+  .success-story-hero-deck {
     max-width: min(34rem, 78vw);
     margin: 0;
     border-top: 1px solid rgba(167, 124, 61, 0.28);
@@ -1316,8 +1534,8 @@ const benefits = [
   .success-story-profile {
     position: relative;
     display: grid;
-    gap: clamp(2rem, 4vw, 3.65rem);
-    padding-top: clamp(1.35rem, 2.2vw, 1.9rem);
+    gap: clamp(2.4rem, 4.6vw, 4.25rem);
+    padding-top: clamp(1.65rem, 2.6vw, 2.2rem);
   }
 
   .success-story-summary-download {
@@ -1342,50 +1560,62 @@ const benefits = [
   }
 
   .success-story-facts {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1rem, 1.8vw, 1.45rem);
+    grid-template-columns: minmax(8rem, 0.86fr) minmax(11rem, 1.08fr) minmax(10rem, 1fr) minmax(7rem, 0.72fr);
+    column-gap: clamp(1.35rem, 2.6vw, 2.8rem);
+    row-gap: clamp(1.35rem, 2.2vw, 2rem);
     margin: 0;
-    border-top: 1px solid rgba(8, 8, 8, 0.055);
-    padding-top: clamp(1rem, 1.6vw, 1.25rem);
+    padding-top: clamp(1.45rem, 2.35vw, 2rem);
+  }
+
+  .success-story-facts::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(72%, 34rem);
+    height: 1px;
+    background: linear-gradient(to right, rgba(8, 8, 8, 0.06), rgba(8, 8, 8, 0.018), transparent);
   }
 
   .success-story-facts div {
     display: grid;
-    gap: 0.48rem;
+    align-content: start;
+    gap: 0.62rem;
     min-width: 0;
   }
 
   .success-story-facts dt {
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.66rem;
     font-weight: 300;
     line-height: 1;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(8, 8, 8, 0.42);
+    color: rgba(8, 8, 8, 0.34);
   }
 
   .success-story-facts dd {
     margin: 0;
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
-    font-size: clamp(1rem, 1.12vw, 1.15rem);
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
     font-weight: 300;
-    line-height: 1.45;
-    color: rgba(8, 8, 8, 0.74);
+    line-height: 1.52;
+    color: rgba(8, 8, 8, 0.66);
   }
 
   .success-story-transition {
     max-width: min(100%, 22rem);
     margin: clamp(0.6rem, 1.4vw, 1.1rem) 0 0;
-    border-left: 1px solid rgba(167, 124, 61, 0.34);
+    border-left: 1px solid rgba(167, 124, 61, 0.22);
     padding-left: clamp(1rem, 1.6vw, 1.35rem);
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
-    font-size: clamp(1.02rem, 1.2vw, 1.26rem);
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
     font-weight: 300;
-    line-height: 1.42;
+    line-height: 1.52;
     letter-spacing: 0.01em;
-    color: rgba(8, 8, 8, 0.68);
+    color: rgba(8, 8, 8, 0.62);
   }
 
   .success-story-facts a {
@@ -1398,72 +1628,74 @@ const benefits = [
 
   .success-story-facts a:hover,
   .success-story-facts a:focus-visible {
-    color: rgba(167, 124, 61, 0.92);
+    color: rgba(167, 124, 61, 0.84);
   }
 
   .success-story-proof-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.6rem, 3vw, 3rem);
-    padding-top: clamp(2.25rem, 4.8vw, 4.5rem);
+    align-items: start;
+    gap: clamp(2rem, 4vw, 4.25rem);
+    padding-top: clamp(2.8rem, 5.2vw, 5.1rem);
   }
 
   .success-story-proof-block {
     display: grid;
     align-content: start;
-    gap: clamp(1.25rem, 2vw, 1.75rem);
+    gap: clamp(1rem, 1.7vw, 1.45rem);
     min-width: 0;
     color: var(--moura-black);
   }
 
   .success-story-proof-label {
+    width: fit-content;
     margin: 0;
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
-    font-size: clamp(0.68rem, 0.78vw, 0.82rem);
+    font-size: clamp(0.64rem, 0.72vw, 0.76rem);
     font-weight: 300;
     line-height: 1;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: rgba(8, 8, 8, 0.46);
+    color: rgba(8, 8, 8, 0.36);
   }
 
 
   .success-story-proof-block ol {
     display: grid;
-    gap: clamp(0.9rem, 1.5vw, 1.2rem);
+    gap: clamp(1.05rem, 1.75vw, 1.45rem);
     margin: 0;
-    padding: clamp(1rem, 1.55vw, 1.25rem) 0 0;
+    padding: clamp(0.35rem, 0.9vw, 0.75rem) 0 0;
     list-style: none;
-    border-top: 1px solid rgba(8, 8, 8, 0.055);
+    border-top: 0;
   }
 
   .success-story-proof-block li {
     display: grid;
-    grid-template-columns: 2.35rem minmax(0, 1fr);
-    gap: clamp(0.75rem, 1.3vw, 1rem);
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: clamp(0.72rem, 1.2vw, 0.95rem);
     margin: 0;
     padding: 0;
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
-    font-size: clamp(0.94rem, 1.02vw, 1.06rem);
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
     font-weight: 300;
-    line-height: 1.48;
-    color: rgba(8, 8, 8, 0.68);
+    line-height: 1.52;
+    color: rgba(8, 8, 8, 0.64);
   }
 
   .success-story-proof-block li span {
-    font-size: 0.72rem;
-    line-height: 1.45;
-    letter-spacing: 0.18em;
-    color: rgba(8, 8, 8, 0.32);
+    font-size: 0.66rem;
+    line-height: 1.52;
+    letter-spacing: 0.2em;
+    color: rgba(8, 8, 8, 0.24);
   }
 
   .success-story-proof-block--gold .success-story-proof-label,
   .success-story-proof-block--gold li span {
-    color: rgba(167, 124, 61, 0.78);
+    color: rgba(167, 124, 61, 0.62);
   }
 
-  .success-story-proof-block--gold ol {
-    border-color: rgba(167, 124, 61, 0.1);
+  .success-story-proof-block--gold li {
+    color: rgba(8, 8, 8, 0.66);
   }
 
 
@@ -1479,6 +1711,12 @@ const benefits = [
       grid-template-columns: 1fr;
     }
 
+    .success-story-challenge-art {
+      right: 0;
+      width: min(27vw, 18rem);
+      opacity: 0.72;
+    }
+
     .success-story-hero-brand {
       min-height: 42vh;
       padding-bottom: 2rem;
@@ -1490,7 +1728,7 @@ const benefits = [
       padding-top: 2rem;
     }
 
-    .success-story-hero-copy h2 {
+    .success-story-hero-deck {
       max-width: min(34rem, 82vw);
     }
 
@@ -1648,15 +1886,24 @@ const benefits = [
     }
 
     .success-story-challenge-copy,
+    .success-story-challenge-art,
     .success-story-cac-slide {
       position: static;
       transform: none;
       width: min(100%, 39rem);
     }
 
+    .success-story-challenge-art {
+      width: min(72vw, 17rem);
+      margin-left: auto;
+      opacity: 0.88;
+    }
+
     .success-story-cac-slide {
+      inset: auto;
       min-height: auto;
       overflow: visible;
+      padding: 0;
       box-shadow: none;
     }
 

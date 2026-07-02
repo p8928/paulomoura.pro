@@ -28,5 +28,9 @@
         "src/styles/*"
       ]
     }
-  }
+  },
+  "exclude": [
+    "public/images/partners/klout/assets/**",
+    "dist/**"
+  ]
 }
