@@ -5,8 +5,9 @@ const slides = [
     width: 1362,
     height: 657,
     label: '01 / 05',
-    title: 'A conversão aparece antes da construção de confiança.',
-    body: 'O formulário ocupa a primeira leitura da página e desloca a atenção para a captura. Para uma consultoria de decisão calculada, o usuário precisa encontrar sinais de competência, método e segurança antes de ser conduzido ao contato.',
+    title: 'Contato antes da confiança.',
+    body: 'Na primeira dobra, a captura assumia o lugar da interpretação. Para uma consultoria cuja decisão depende de leitura técnica, o contato precisa ser consequência de competência percebida, não a primeira exigência do percurso.',
+    caption: 'Primeira dobra do site antigo: conversão antes da construção de confiança.',
   },
   {
     kind: 'image',
@@ -14,8 +15,9 @@ const slides = [
     width: 1365,
     height: 657,
     label: '02 / 05',
-    title: 'A linguagem reduz a distinção entre consultoria e corretora genérica.',
-    body: 'Quando a comunicação poderia pertencer a muitos concorrentes, a empresa perde parte do direito de ser avaliada pelos critérios certos. O mercado passa a completar a interpretação por preço, conveniência ou familiaridade.',
+    title: 'A linguagem diluía a distinção da Klout.',
+    body: 'Quando o texto poderia pertencer a muitas corretoras, a empresa perde o direito de ser lida pelos seus próprios critérios. A distinção operacional fica comprimida em promessas familiares, e o mercado completa o sentido por preço, conveniência ou reconhecimento imediato.',
+    caption: 'Página interna do site antigo: sinais verbais próximos ao padrão genérico de corretoras.',
   },
   {
     kind: 'image',
@@ -23,22 +25,25 @@ const slides = [
     width: 1365,
     height: 657,
     label: '03 / 05',
-    title: 'A substância operacional não se transforma em sinais públicos.',
-    body: 'A página não tornava legíveis a profundidade técnica, o padrão de atendimento e a leitura individual de cada cenário. Esse vazio enfraquece a autoridade justamente para o perfil que pesquisa antes de decidir.',
+    title: 'O valor real ficava fora dos sinais públicos.',
+    body: 'Profundidade técnica, atendimento individual e leitura de cenário eram práticas centrais da operação, mas apareciam pouco como evidência pública. Para quem pesquisa antes de decidir, essa ausência reduz a autoridade no momento em que ela deveria se tornar mais nítida.',
+    caption: 'Página de conteúdo do site antigo: substância operacional pouco convertida em evidência.',
   },
   {
     kind: 'video',
     video: '/images/partners/klout/site-comparison/klout-site-current-video.mp4',
     poster: '/images/partners/klout/site-comparison/klout-site-current-hero.png',
     label: '04 / 05',
-    title: 'A versão atual organiza a percepção antes do contato.',
-    body: 'A nova presença desloca o primeiro julgamento para autoridade, clareza e coerência. O site passa a funcionar como camada proprietária de validação: ele sustenta a confiança de quem veio por anúncio, confirma a sofisticação da consultoria e torna a marca mais legível para busca, usuários e IAs.',
+    title: 'A versão atual organiza a confiança antes do contato.',
+    body: 'A nova presença desloca o primeiro julgamento para autoridade, clareza e coerência. O site passa a funcionar como camada proprietária de validação: sustenta a confiança de quem veio por anúncio, confirma a sofisticação da consultoria e torna a marca mais legível para busca, usuários e IAs.',
+    caption: 'Versão atual: narrativa, interface e prova técnica operando no mesmo sistema.',
   },
   {
     kind: 'scores',
     label: '05 / 05',
     title: 'A técnica se estende à estrutura.',
-    body: 'Visual e qualidade da copy são cruciais, mas um site de alta performance também requer uma base tecnológica moderna para assegurar a melhor experiência do usuário em termos de velocidade e confiabilidade em diferentes tipos de dispositivos.',
+    body: 'A percepção de qualidade não se sustenta apenas na superfície. Performance, acessibilidade, boas práticas e SEO tornam a experiência mais confiável para pessoas, motores de busca e sistemas generativos.',
+    caption: '',
     scores: [
       { value: '99,86', label: 'desempenho' },
       { value: '100', label: 'acessibilidade' },
@@ -52,14 +57,16 @@ const slideMarkup = slides
   .map((slide, index) => {
     const media =
       slide.kind === 'video'
-        ? `<video
-            src="${slide.video}"
-            poster="${slide.poster}"
-            muted
-            loop
-            playsinline
-            preload="metadata"
-          ></video>`
+        ? `<div class="klout-comparison-artifact klout-comparison-artifact--video">
+            <video
+              src="${slide.video}"
+              poster="${slide.poster}"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>`
         : slide.kind === 'scores'
           ? `<div class="klout-pagespeed-board" aria-label="Notas PageSpeed do site da Klout">
               ${(slide.scores ?? [])
@@ -74,19 +81,26 @@ const slideMarkup = slides
                 .join('')}
               <p class="klout-pagespeed-core">core web vitals</p>
             </div>`
-          : `<img
-            src="${slide.image}"
-            alt="Screenshot do site antigo da Klout Seguros"
-            width="${slide.width}"
-            height="${slide.height}"
-            loading="${index === 0 ? 'eager' : 'lazy'}"
-            decoding="async"
-          />`;
+          : `<div class="klout-comparison-artifact">
+            <img
+              src="${slide.image}"
+              alt="Screenshot do site antigo da Klout Seguros"
+              width="${slide.width}"
+              height="${slide.height}"
+              loading="${index === 0 ? 'eager' : 'lazy'}"
+              decoding="async"
+            />
+          </div>`;
+
+    const caption = slide.caption
+      ? `<figcaption class="klout-comparison-caption">${slide.caption}</figcaption>`
+      : '';
 
     return `
       <section class="klout-comparison-slide${index === 0 ? ' is-active' : ''}" aria-label="Análise ${slide.label}"${index === 0 ? '' : ' hidden'}>
         <figure class="klout-comparison-shot${slide.kind === 'video' ? ' klout-comparison-shot--video' : ''}${slide.kind === 'scores' ? ' klout-comparison-shot--scores' : ''}">
           ${media}
+          ${caption}
         </figure>
 
         <span class="klout-comparison-divider" aria-hidden="true"></span>
@@ -118,7 +132,9 @@ export const GET = () =>
           min-height: 100vh;
           overflow: hidden;
           outline: 0;
-          background: var(--moura-paper);
+          background:
+            linear-gradient(135deg, rgba(255, 255, 255, 0.44), transparent 34%),
+            var(--moura-paper);
           color: var(--moura-black);
         }
 
@@ -199,9 +215,9 @@ export const GET = () =>
           box-sizing: border-box;
           flex: 0 0 100vw;
           display: grid;
-          grid-template-columns: minmax(0, 0.94fr) auto minmax(22rem, 0.58fr);
+          grid-template-columns: minmax(0, 1fr) auto minmax(22rem, 0.5fr);
           align-items: center;
-          gap: clamp(2.75rem, 5vw, 5.75rem);
+          gap: clamp(2.5rem, 4.6vw, 5.25rem);
           width: 100vw;
           height: 100vh;
           padding: clamp(6rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem) clamp(5.5rem, 7vw, 7rem);
@@ -230,27 +246,58 @@ export const GET = () =>
         .klout-comparison-shot {
           display: grid;
           align-items: center;
+          gap: clamp(0.9rem, 1.25vw, 1.25rem);
           width: 100%;
           margin: 0;
         }
 
-        .klout-comparison-shot img,
-        .klout-comparison-shot video {
+        .klout-comparison-artifact {
+          box-sizing: border-box;
+          width: 100%;
+          padding: clamp(0.55rem, 0.9vw, 0.85rem);
+          border: 1px solid rgba(107, 75, 31, 0.12);
+          background:
+            linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(249, 246, 239, 0.94) 46%, rgba(238, 232, 218, 0.78)),
+            rgba(248, 245, 237, 0.92);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.86),
+            inset 0 -1px 0 rgba(107, 75, 31, 0.055),
+            0 2rem 5rem rgba(8, 8, 8, 0.09),
+            0 0.35rem 1rem rgba(167, 124, 61, 0.07);
+        }
+
+        .klout-comparison-artifact img,
+        .klout-comparison-artifact video {
+          box-sizing: border-box;
           display: block;
           width: 100%;
           height: auto;
-          max-height: min(62vh, 42rem);
+          max-height: calc(min(60vh, 41rem) - clamp(1.1rem, 1.8vw, 1.7rem));
           object-fit: contain;
           object-position: top center;
-          filter: contrast(0.86) brightness(0.94);
+          border: 1px solid rgba(8, 8, 8, 0.055);
+          box-shadow: 0 0.45rem 1.45rem rgba(8, 8, 8, 0.06);
+          filter: saturate(0.78) contrast(0.88) brightness(0.965);
         }
 
-        .klout-comparison-shot video {
+        .klout-comparison-artifact video {
           aspect-ratio: 16 / 10;
           background: rgba(8, 8, 8, 0.08);
         }
 
-        .klout-comparison-shot--video video {
+        .klout-comparison-caption {
+          max-width: min(100%, 42rem);
+          margin: 0;
+          font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+          font-size: clamp(0.62rem, 0.72vw, 0.78rem);
+          font-weight: 300;
+          line-height: 1.45;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: rgba(8, 8, 8, 0.42);
+        }
+
+        .klout-comparison-shot--video .klout-comparison-artifact video {
           filter: contrast(0.92) brightness(0.96);
         }
 
@@ -368,8 +415,8 @@ export const GET = () =>
         .klout-comparison-copy {
           display: grid;
           align-content: center;
-          gap: clamp(1rem, 1.65vw, 1.45rem);
-          width: min(100%, 34rem);
+          gap: clamp(0.9rem, 1.35vw, 1.2rem);
+          width: min(100%, 32rem);
         }
 
         .klout-comparison-copy > p:first-child {
@@ -384,12 +431,12 @@ export const GET = () =>
         }
 
         .klout-comparison-copy h2 {
-          max-width: 31rem;
+          max-width: 30rem;
           margin: 0;
           font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
-          font-size: clamp(2.35rem, 4.5vw, 5rem);
+          font-size: clamp(2rem, 3.55vw, 3.9rem);
           font-weight: 100;
-          line-height: 0.96;
+          line-height: 1.02;
           letter-spacing: 0;
           color: rgba(8, 8, 8, 0.86);
         }
@@ -401,14 +448,14 @@ export const GET = () =>
         }
 
         .klout-comparison-copy > p:last-child {
-          max-width: 31rem;
+          max-width: 29rem;
           margin: 0;
           font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
-          font-size: clamp(1rem, 1.12vw, 1.18rem);
+          font-size: clamp(0.98rem, 1.02vw, 1.1rem);
           font-weight: 300;
-          line-height: 1.52;
-          letter-spacing: 0.01em;
-          color: rgba(8, 8, 8, 0.66);
+          line-height: 1.62;
+          letter-spacing: 0.005em;
+          color: rgba(8, 8, 8, 0.62);
         }
 
         .klout-comparison-next {
@@ -437,6 +484,65 @@ export const GET = () =>
           border-color: rgba(167, 124, 61, 0.76);
           outline: 0;
           transform: translateX(0.18rem);
+        }
+
+        @media (max-width: 980px) {
+          .klout-comparison-slide {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto auto auto;
+            align-content: center;
+            gap: clamp(1.25rem, 3.8vw, 2rem);
+            padding: clamp(5.5rem, 12vw, 6.5rem) clamp(1.25rem, 5vw, 2.5rem) clamp(4.75rem, 10vw, 5.75rem);
+          }
+
+          .klout-comparison-shot {
+            gap: 0.7rem;
+          }
+
+          .klout-comparison-artifact {
+            padding: 0.5rem;
+            box-shadow:
+              inset 0 1px 0 rgba(255, 255, 255, 0.82),
+              0 1rem 2.8rem rgba(8, 8, 8, 0.075);
+          }
+
+          .klout-comparison-artifact img,
+          .klout-comparison-artifact video {
+            max-height: calc(38vh - 1rem);
+          }
+
+          .klout-comparison-caption {
+            max-width: 100%;
+            font-size: clamp(0.56rem, 1.7vw, 0.68rem);
+            line-height: 1.35;
+          }
+
+          .klout-comparison-divider {
+            width: min(11rem, 40vw);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(8, 8, 8, 0.12), transparent);
+          }
+
+          .klout-comparison-copy {
+            width: min(100%, 42rem);
+            gap: 0.8rem;
+          }
+
+          .klout-comparison-copy h2 {
+            max-width: 36rem;
+            font-size: clamp(1.95rem, 7vw, 3.15rem);
+            line-height: 1.03;
+          }
+
+          .klout-comparison-copy > p:last-child {
+            max-width: 40rem;
+            font-size: clamp(0.94rem, 2.6vw, 1.04rem);
+            line-height: 1.52;
+          }
+
+          .klout-pagespeed-board {
+            width: min(100%, 24rem);
+          }
         }
       </style>
 
