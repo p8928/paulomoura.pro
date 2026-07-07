@@ -1,7 +1,7 @@
 const slides = [
   {
     kind: 'image',
-    image: '/images/partners/klout/site-comparison/klout-site-legacy-01.webp',
+    image: '/images/partners/klout/site-comparison/legacy/klout_01.png',
     width: 1362,
     height: 657,
     label: '01 / 05',
@@ -11,7 +11,7 @@ const slides = [
   },
   {
     kind: 'image',
-    image: '/images/partners/klout/site-comparison/klout-site-legacy-02.webp',
+    image: '/images/partners/klout/site-comparison/legacy/klout_02.png',
     width: 1365,
     height: 657,
     label: '02 / 05',
@@ -21,7 +21,7 @@ const slides = [
   },
   {
     kind: 'image',
-    image: '/images/partners/klout/site-comparison/klout-site-legacy-03.webp',
+    image: '/images/partners/klout/site-comparison/legacy/klout_03.png',
     width: 1365,
     height: 657,
     label: '03 / 05',
@@ -31,8 +31,8 @@ const slides = [
   },
   {
     kind: 'video',
-    video: '/images/partners/klout/site-comparison/klout-site-current-video.mp4',
-    poster: '/images/partners/klout/site-comparison/klout-site-current-hero.png',
+    video: '/images/partners/klout/site-comparison/new/klout_brand-driven-site_video.mp4',
+    poster: '/images/partners/klout/site-comparison/new/klout_brand-driven-site.png',
     label: '04 / 05',
     title: 'A versão atual organiza a confiança antes do contato.',
     body: 'A nova presença desloca o primeiro julgamento para autoridade, clareza e coerência. O site passa a funcionar como camada proprietária de validação: sustenta a confiança de quem veio por anúncio, confirma a sofisticação da consultoria e torna a marca mais legível para busca, usuários e IAs.',
@@ -458,11 +458,18 @@ export const GET = () =>
           color: rgba(8, 8, 8, 0.62);
         }
 
-        .klout-comparison-next {
+        .klout-comparison-controls {
           position: fixed;
           right: clamp(1.5rem, 4vw, 4.5rem);
           bottom: clamp(1.5rem, 3vw, 2.4rem);
           z-index: 3;
+          display: flex;
+          align-items: center;
+          gap: clamp(1.1rem, 1.8vw, 1.6rem);
+        }
+
+        .klout-comparison-prev,
+        .klout-comparison-next {
           border: 0;
           border-bottom: 1px solid rgba(167, 124, 61, 0.34);
           background: transparent;
@@ -475,15 +482,32 @@ export const GET = () =>
           text-transform: uppercase;
           color: rgba(8, 8, 8, 0.58);
           cursor: pointer;
-          transition: color 220ms ease, border-color 220ms ease, transform 220ms ease;
+          transition: color 220ms ease, border-color 220ms ease, opacity 220ms ease, transform 220ms ease;
         }
 
+        .klout-comparison-prev:hover,
+        .klout-comparison-prev:focus-visible,
         .klout-comparison-next:hover,
         .klout-comparison-next:focus-visible {
           color: rgba(8, 8, 8, 0.84);
           border-color: rgba(167, 124, 61, 0.76);
           outline: 0;
+        }
+
+        .klout-comparison-prev:hover,
+        .klout-comparison-prev:focus-visible {
+          transform: translateX(-0.18rem);
+        }
+
+        .klout-comparison-next:hover,
+        .klout-comparison-next:focus-visible {
           transform: translateX(0.18rem);
+        }
+
+        .klout-comparison-prev:disabled {
+          opacity: 0.28;
+          cursor: default;
+          transform: none;
         }
 
         @media (max-width: 980px) {
@@ -558,7 +582,10 @@ export const GET = () =>
         ${slideMarkup}
       </div>
 
-      <button class="klout-comparison-next" type="button" data-klout-comparison-next>Seguinte →</button>
+      <div class="klout-comparison-controls" aria-label="Navegação do comparativo">
+        <button class="klout-comparison-prev" type="button" data-klout-comparison-prev disabled>← Anterior</button>
+        <button class="klout-comparison-next" type="button" data-klout-comparison-next>Seguinte →</button>
+      </div>
     </div>`,
     {
       headers: {
