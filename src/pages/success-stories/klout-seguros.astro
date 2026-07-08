@@ -115,7 +115,14 @@ const benefits = [
           </header>
 
           <div class="success-story-profile" aria-label="Informações do projeto">
-            <a class="success-story-summary-download" href="#">Download do resumo executivo em PDF</a>
+            <button
+              class="success-story-summary-download"
+              type="button"
+              data-comparison-open
+              hx-get="/success-stories/klout-seguros/executive-summary/"
+              hx-target="[data-comparison-content]"
+              hx-swap="innerHTML"
+            >Visualizar no modo executivo</button>
             <dl class="success-story-facts">
               <div>
                 <dt>Nome</dt>
@@ -167,14 +174,26 @@ const benefits = [
         <h1 id="success-story-hero-title" class="success-story-sr-only">História de sucesso: Klout Seguros</h1>
         <div class="success-story-hero-shell">
           <div class="success-story-hero-brand" aria-label="Cliente em destaque">
-            <img
-              src="/images/partners/klout/logos/klout-logo_light__paulomoura-pro.webp"
-              alt="Klout Seguros"
-              width="839"
-              height="262"
-              decoding="async"
-              fetchpriority="high"
-            />
+            <div class="success-story-hero-brand-lockup" aria-label="Klout Seguros">
+              <img
+                class="success-story-hero-brand-shield"
+                src="/images/partners/klout/logos/klout-shield_light.webp"
+                alt=""
+                width="86"
+                height="86"
+                decoding="async"
+                fetchpriority="high"
+              />
+              <img
+                class="success-story-hero-brand-logo"
+                src="/images/partners/klout/logos/klout-logo_light__paulomoura-pro.webp"
+                alt="Klout Seguros"
+                width="839"
+                height="262"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
           </div>
 
           <div class="success-story-hero-copy">
@@ -690,6 +709,7 @@ const benefits = [
         };
 
         const getApp = () => content.querySelector('[data-klout-comparison-app]');
+        const getExecutiveScroller = () => content.querySelector('[data-klout-executive-summary]');
 
         const updateSlide = (direction) => {
           const app = getApp();
@@ -777,10 +797,57 @@ const benefits = [
           }, 360);
         };
 
+        const scrollExecutiveSummary = (delta) => {
+          const scroller = getExecutiveScroller();
+          if (!(scroller instanceof HTMLElement)) return false;
+          const nextScroll = Math.min(Math.max(scroller.scrollTop + delta, 0), scroller.scrollHeight - scroller.clientHeight);
+          scroller.scrollTop = nextScroll;
+          return true;
+        };
+
+        let executiveTouchY = 0;
+
+        modal.addEventListener('wheel', (event) => {
+          const scroller = getExecutiveScroller();
+          if (!(scroller instanceof HTMLElement)) return;
+          event.preventDefault();
+          scrollExecutiveSummary(event.deltaY);
+        }, { passive: false });
+
+        modal.addEventListener('touchstart', (event) => {
+          if (!(getExecutiveScroller() instanceof HTMLElement)) return;
+          executiveTouchY = event.touches[0]?.clientY || 0;
+        }, { passive: true });
+
+        modal.addEventListener('touchmove', (event) => {
+          const scroller = getExecutiveScroller();
+          if (!(scroller instanceof HTMLElement)) return;
+          const currentY = event.touches[0]?.clientY || executiveTouchY;
+          const delta = executiveTouchY - currentY;
+          executiveTouchY = currentY;
+          event.preventDefault();
+          scrollExecutiveSummary(delta);
+        }, { passive: false });
+
         content.addEventListener('click', (event) => {
           const target = event.target;
           if (!(target instanceof Element)) return;
           if (target.closest('[data-comparison-close]')) closeModal();
+          if (target.closest('[data-executive-print]')) window.print();
+          const shareButton = target.closest('[data-executive-share]');
+          if (shareButton instanceof HTMLButtonElement) {
+            const shareUrl = shareButton.dataset.shareUrl || window.location.href;
+            const shareTitle = shareButton.dataset.shareTitle || document.title;
+            if (navigator.share) {
+              void navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
+            } else if (navigator.clipboard) {
+              void navigator.clipboard.writeText(shareUrl).then(() => {
+                const original = shareButton.textContent;
+                shareButton.textContent = 'Link copiado';
+                window.setTimeout(() => { shareButton.textContent = original; }, 1800);
+              });
+            }
+          }
           if (target.closest('[data-klout-comparison-prev]')) updateSlide(-1);
           if (target.closest('[data-klout-comparison-next]')) {
             const app = getApp();
@@ -801,18 +868,49 @@ const benefits = [
         document.body.addEventListener('htmx:afterSwap', (event) => {
           if (event.target !== content) return;
           const app = getApp();
-          if (!(app instanceof HTMLElement)) return;
+          const focusTarget = content.querySelector('[data-modal-focus]');
           modal.classList.add('is-open');
           modal.classList.remove('is-loading');
           modal.classList.add('is-loaded');
-          app.dataset.currentSlide = '0';
-          updateSlide(0);
-          window.requestAnimationFrame(() => app.focus());
+
+          if (app instanceof HTMLElement) {
+            app.dataset.currentSlide = '0';
+            updateSlide(0);
+            window.requestAnimationFrame(() => app.focus());
+            return;
+          }
+
+          if (focusTarget instanceof HTMLElement) {
+            window.requestAnimationFrame(() => focusTarget.focus());
+          }
         });
 
         window.addEventListener('keydown', (event) => {
           if (modal.hidden) return;
-          if (event.key === 'Escape') closeModal();
+          if (event.key === 'Escape') {
+            closeModal();
+            return;
+          }
+
+          const scroller = getExecutiveScroller();
+          if (scroller instanceof HTMLElement) {
+            const keyScrollMap = {
+              ArrowDown: 72,
+              ArrowUp: -72,
+              PageDown: scroller.clientHeight * 0.82,
+              PageUp: scroller.clientHeight * -0.82,
+              Home: -scroller.scrollHeight,
+              End: scroller.scrollHeight,
+              ' ': event.shiftKey ? scroller.clientHeight * -0.82 : scroller.clientHeight * 0.82,
+            };
+            const delta = keyScrollMap[event.key];
+            if (typeof delta === 'number') {
+              event.preventDefault();
+              scrollExecutiveSummary(delta);
+            }
+            return;
+          }
+
           if (event.key === 'ArrowRight') updateSlide(1);
           if (event.key === 'ArrowLeft') updateSlide(-1);
         });
@@ -2915,11 +3013,25 @@ const benefits = [
     padding: clamp(6rem, 9vw, 9rem) clamp(1.5rem, 5vw, 5rem);
   }
 
-  .success-story-hero-brand img {
-    width: clamp(15rem, 32vw, 32rem);
-    height: auto;
-    max-width: min(76vw, 100%);
+  .success-story-hero-brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 1.8rem);
+    max-width: min(82vw, 100%);
     filter: drop-shadow(0 1.5rem 3.25rem rgba(0, 0, 0, 0.32));
+  }
+
+  .success-story-hero-brand-shield {
+    width: clamp(3rem, 6.5vw, 5.8rem);
+    height: auto;
+    flex: 0 0 auto;
+    filter: brightness(1.03) sepia(0.12) saturate(1.18) hue-rotate(16deg);
+  }
+
+  .success-story-hero-brand-logo {
+    width: clamp(13rem, 27vw, 28rem);
+    height: auto;
+    max-width: min(62vw, 100%);
   }
 
   .success-story-hero-copy {
@@ -3015,20 +3127,32 @@ const benefits = [
     top: 0;
     right: 0;
     width: fit-content;
+    border: 1px solid rgba(8, 8, 8, 0.18);
+    background: transparent;
+    padding: 0.72rem 0.92rem 0.66rem;
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
     font-size: 0.62rem;
     font-weight: 300;
     line-height: 1;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(8, 8, 8, 0.42);
+    color: rgba(8, 8, 8, 0.58);
     text-decoration: none;
-    transition: color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    transition:
+      border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .success-story-summary-download:hover,
   .success-story-summary-download:focus-visible {
-    color: rgba(167, 124, 61, 0.82);
+    border-color: rgba(8, 8, 8, 0.86);
+    background: rgba(8, 8, 8, 0.92);
+    color: rgba(248, 246, 241, 0.94);
+    transform: translateY(-0.08rem);
+    outline: 0;
   }
 
   .success-story-facts {
@@ -3193,6 +3317,19 @@ const benefits = [
     .success-story-hero-brand {
       min-height: 42vh;
       padding-bottom: 2rem;
+    }
+
+    .success-story-hero-brand-lockup {
+      gap: 0.9rem;
+    }
+
+    .success-story-hero-brand-shield {
+      width: clamp(2.45rem, 12vw, 3.7rem);
+    }
+
+    .success-story-hero-brand-logo {
+      width: clamp(11.5rem, 54vw, 18rem);
+      max-width: 66vw;
     }
 
     .success-story-hero-copy {
