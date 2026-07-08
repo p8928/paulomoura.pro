@@ -4,7 +4,10 @@
   let open = $state(false);
   let lightSurface = $state(false);
   let darkSurface = $state(true);
+  let transitionSurface = $state(false);
   let logoLightSurface = $state(false);
+  let logoTransitionSurface = $state(false);
+  let navSurfaceProgress = $state(0);
   let logoLink: HTMLAnchorElement;
   let menuButton: HTMLButtonElement;
 
@@ -52,6 +55,9 @@
       if (!logoLink || !menuButton) {
         darkSurface = true;
         lightSurface = false;
+        transitionSurface = false;
+        logoLightSurface = false;
+        logoTransitionSurface = false;
         return;
       }
 
@@ -62,9 +68,11 @@
       const menuNavSurface = (menuSurface || logoSurface)?.dataset.navSurface;
       const logoNavSurface = (logoSurface || menuSurface)?.dataset.navSurface;
 
-      darkSurface = menuNavSurface !== 'light';
+      transitionSurface = menuNavSurface === 'transition';
+      darkSurface = menuNavSurface !== 'light' && menuNavSurface !== 'transition';
       lightSurface = menuNavSurface === 'light';
       logoLightSurface = logoNavSurface === 'light';
+      logoTransitionSurface = logoNavSurface === 'transition';
     };
 
     const requestThemeUpdate = () => {
@@ -72,20 +80,31 @@
       frame = window.requestAnimationFrame(updateTheme);
     };
 
+    const handleSurfaceProgress = (event: Event) => {
+      const progress = Number((event as CustomEvent<number>).detail ?? 0);
+      navSurfaceProgress = Number.isFinite(progress) ? Math.min(Math.max(progress, 0), 1) : 0;
+      requestThemeUpdate();
+    };
+
     updateTheme();
     window.addEventListener('scroll', requestThemeUpdate, { passive: true });
     window.addEventListener('resize', requestThemeUpdate);
+    window.addEventListener('moura:nav-surface-progress', handleSurfaceProgress as EventListener);
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener('scroll', requestThemeUpdate);
       window.removeEventListener('resize', requestThemeUpdate);
+      window.removeEventListener('moura:nav-surface-progress', handleSurfaceProgress as EventListener);
     };
   });
 
-  const darkMode = $derived(open || logoLightSurface);
+  const clampedNavProgress = $derived(Math.min(Math.max(navSurfaceProgress, 0), 1));
   const lightMode = $derived(!open && darkSurface);
-  const logoSrc = $derived(darkMode ? '/images/logo/main_logo_dark.svg' : '/images/logo/main_logo_silver.svg');
+  const logoDarkOpacity = $derived(open ? 1 : logoTransitionSurface ? clampedNavProgress : logoLightSurface ? 1 : 0);
+  const logoSilverOpacity = $derived(open ? 0 : logoTransitionSurface ? 1 - clampedNavProgress : logoLightSurface ? 0 : 1);
+  const lineToneClass = $derived(open ? 'hamburger-line-dark' : transitionSurface ? 'hamburger-line-transition' : lightMode ? 'hamburger-line-silver' : 'hamburger-line-dark');
+  const transitionLineStyle = $derived(!open && transitionSurface ? `--nav-progress: ${clampedNavProgress * 100}%;` : '');
 
   $effect(() => {
     document.documentElement.classList.toggle('is-overlay-open', open);
@@ -106,7 +125,21 @@
   aria-label="Moura - pagina inicial"
   class="fixed left-6 top-6 z-50 block transition duration-500 lg:left-10 lg:top-8"
 >
-  <img src={logoSrc} alt="Moura" class="h-auto w-20 lg:w-24" />
+  <span class="relative block w-20 lg:w-24">
+    <img
+      src="/images/logo/main_logo_silver.svg"
+      alt="Moura"
+      class="block h-auto w-full transition-opacity duration-300"
+      style={`opacity: ${logoSilverOpacity}`}
+    />
+    <img
+      src="/images/logo/main_logo_dark.svg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 h-auto w-full transition-opacity duration-300"
+      style={`opacity: ${logoDarkOpacity}`}
+    />
+  </span>
 </a>
 
 <button
@@ -120,13 +153,16 @@
 >
   <span class="relative block h-5 w-10" aria-hidden="true">
     <span
-      class={`absolute right-0 top-0 h-px transition-all duration-500 ease-out ${lightMode ? 'hamburger-line-silver' : 'hamburger-line-dark'} ${open ? 'w-10 translate-y-[9px] rotate-45' : 'w-10 group-hover:w-8'}`}
+      class={`absolute right-0 top-0 h-px transition-all duration-500 ease-out ${lineToneClass} ${open ? 'w-10 translate-y-[9px] rotate-45' : 'w-10 group-hover:w-8'}`}
+      style={transitionLineStyle}
     ></span>
     <span
-      class={`absolute right-0 top-[9px] h-px transition-all duration-500 ease-out ${lightMode ? 'hamburger-line-silver' : 'hamburger-line-dark'} ${open ? 'w-0 opacity-0' : 'w-6 group-hover:w-10'}`}
+      class={`absolute right-0 top-[9px] h-px transition-all duration-500 ease-out ${lineToneClass} ${open ? 'w-0 opacity-0' : 'w-6 group-hover:w-10'}`}
+      style={transitionLineStyle}
     ></span>
     <span
-      class={`absolute right-0 top-[18px] h-px transition-all duration-500 ease-out ${lightMode ? 'hamburger-line-silver' : 'hamburger-line-dark'} ${open ? 'w-10 -translate-y-[9px] -rotate-45' : 'w-8 group-hover:w-5'}`}
+      class={`absolute right-0 top-[18px] h-px transition-all duration-500 ease-out ${lineToneClass} ${open ? 'w-10 -translate-y-[9px] -rotate-45' : 'w-8 group-hover:w-5'}`}
+      style={transitionLineStyle}
     ></span>
   </span>
 </button>
@@ -200,6 +236,17 @@
 
   .hamburger-line-dark {
     background: #090909;
+  }
+
+  .hamburger-line-transition {
+    background: linear-gradient(
+      105deg,
+      color-mix(in srgb, #d2cec5, #090909 var(--nav-progress, 0%)) 0%,
+      color-mix(in srgb, #eee9df, #090909 var(--nav-progress, 0%)) 42%,
+      color-mix(in srgb, #c7c2b9, #090909 var(--nav-progress, 0%)) 100%
+    );
+    background-size: 120% 100%;
+    background-position: 50% 50%;
   }
 
   .overlay-menu-item {
