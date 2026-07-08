@@ -79,6 +79,8 @@ const benefits = [
         stack.style.setProperty('--solution-screen-y', `${solutionScreenProgress * -(200 / 3)}%`);
         stack.style.setProperty('--dark-slide-y', `${(1 - darkEnterProgress) * 100}%`);
         stack.style.setProperty('--dark-bg-progress', `${darkBgProgress * 100}%`);
+        stack.style.setProperty('--dark-bg-progress-ratio', `${darkBgProgress}`);
+        stack.style.setProperty('--dark-bg-progress-reverse-ratio', `${1 - darkBgProgress}`);
         window.dispatchEvent(new CustomEvent('moura:nav-surface-progress', { detail: darkBgProgress }));
         window.requestAnimationFrame(update);
       };
@@ -569,11 +571,42 @@ const benefits = [
                 <div class="success-story-dark-shell">
                   <h2 id="success-story-results-title">Resultado</h2>
 
-                  <div class="success-story-results-metric" aria-label="Indicador de resultado">
-                    <strong>35%</strong>
-                    <span>leads qualificados</span>
-                    <div class="success-story-results-copy">
-                      <p>O impacto do site como validador de confiabilidade foi imediato. Nos primeiros 30 dias, mais de 40 leads entre B2C e B2B preencheram o formulário, dos quais 35% correspondem ao perfil mais desejado pela Klout em intenção de investimento e mindset.</p>
+                  <div class="success-story-results-content">
+                    <div class="success-story-results-metric" aria-label="Indicador de resultado">
+                      <strong>35%</strong>
+                      <span>leads qualificados</span>
+                      <div class="success-story-results-copy">
+                        <p>O impacto do site como validador de confiabilidade foi imediato. Nos primeiros 30 dias, mais de 40 leads entre B2C e B2B preencheram o formulário, dos quais 35% correspondem ao perfil mais desejado pela Klout em intenção de investimento e mindset.</p>
+                      </div>
+                    </div>
+
+                    <div class="success-story-results-journey" aria-label="Leitura da jornada dos leads">
+                      <div class="success-story-results-text">
+                        <p>Após analisar a trajetória dos leads, Kennedy constatou que a jornada da maior parte deles começou pelos anúncios na Meta, que levou os mais criteriosos a pesquisarem no Google, onde encontraram o perfil da empresa e o site institucional.</p>
+                        <p>O caminho é mapeado e registrado automaticamente no formulário para que a equipe visualize diretamente pelo CRM, usando as mesmas soluções com as quais já está acostumada a trabalhar.</p>
+                      </div>
+
+                      <figure class="success-story-results-quote">
+                        <blockquote>
+                          <p>“A estrutura tecnológica foi arquitetada para uma transformação adaptável à maneira como a Klout opera. As únicas mudanças aconteceram na hospedagem, que reduziram esses custos em 100% e trouxeram mais desempenho.”</p>
+                        </blockquote>
+                        <figcaption>
+                          <a class="success-story-results-author" href="/autor/paulo-moura/">Paulo Moura</a>
+                          <span class="success-story-results-role">
+                            Expert em Branding e Comunicação Digital
+                            <a
+                              href="https://www.linkedin.com/in/paulo-moura-266b6b416/?lipi=urn%3Ali%3Apage%3Ad_flagship3_notifications%3Bsyd%2Bm3HyQzulQvIUplmp%2BQ%3D%3D"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="LinkedIn de Paulo Moura"
+                            >
+                              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                                <path d="M26.111,3H5.889c-1.595,0-2.889,1.293-2.889,2.889V26.111c0,1.595,1.293,2.889,2.889,2.889H26.111c1.595,0,2.889-1.293,2.889-2.889V5.889c0-1.595-1.293-2.889-2.889-2.889ZM10.861,25.389h-3.877V12.87h3.877v12.519Zm-1.957-14.158c-1.267,0-2.293-1.034-2.293-2.31s1.026-2.31,2.293-2.31,2.292,1.034,2.292,2.31-1.026,2.31-2.292,2.31Zm16.485,14.158h-3.858v-6.571c0-1.802-.685-2.809-2.111-2.809-1.551,0-2.362,1.048-2.362,2.809v6.571h-3.718V12.87h3.718v1.686s1.118-2.069,3.775-2.069,4.556,1.621,4.556,4.975v7.926Z" fill-rule="evenodd"></path>
+                              </svg>
+                            </a>
+                          </span>
+                        </figcaption>
+                      </figure>
                     </div>
                   </div>
                 </div>
@@ -583,6 +616,20 @@ const benefits = [
         </div>
     </div>
   </div>
+
+  <section class="success-story-results-continuation" data-nav-surface="light" aria-label="Continuidade dos resultados da Klout Seguros">
+    <div class="success-story-results-continuation-shell">
+      <div class="success-story-results-continuation-copy">
+        <p>Com a primeira etapa concluída com o M-Signature, serviço personalizado com método Moura Brand-Driven, as campanhas de links patrocinados ganharam em eficiência, o que gera impacto no ROI e minimiza o CAC ao fechar mais negócios.</p>
+        <p>Para garantir que uma presença digital iniciada quase do zero comece a gerar leads nativamente orgânicos, a Klout já conta com os serviços de classe M-Direction orientados a marketing e SEO tanto em estratégia quanto execução.</p>
+      </div>
+
+      <div class="success-story-results-continuation-cta">
+        <p>Faça da presença digital um ativo de credibilidade com lastro nos valores autênticos da sua empresa.</p>
+        <a class="moura-button moura-button-dark" href="/candidatura">Iniciar candidatura</a>
+      </div>
+    </div>
+  </section>
 
   <div class="success-story-comparison-modal" data-comparison-modal hidden aria-hidden="true">
     <div class="success-story-comparison-page-shell" data-comparison-content></div>
@@ -617,6 +664,8 @@ const benefits = [
           stack.style.setProperty('--solution-screen-y', `${solutionScreenProgress * -(200 / 3)}%`);
           stack.style.setProperty('--dark-slide-y', `${(1 - darkEnterProgress) * 100}%`);
           stack.style.setProperty('--dark-bg-progress', `${darkBgProgress * 100}%`);
+          stack.style.setProperty('--dark-bg-progress-ratio', `${darkBgProgress}`);
+          stack.style.setProperty('--dark-bg-progress-reverse-ratio', `${1 - darkBgProgress}`);
           window.dispatchEvent(new CustomEvent('moura:nav-surface-progress', { detail: darkBgProgress }));
         };
 
@@ -1311,6 +1360,8 @@ const benefits = [
     --solution-screen-y: 0%;
     --dark-slide-y: 100%;
     --dark-bg-progress: 0%;
+    --dark-bg-progress-ratio: 0;
+    --dark-bg-progress-reverse-ratio: 1;
     position: relative;
     z-index: 4;
     height: var(--challenge-stack-height);
@@ -1562,13 +1613,25 @@ const benefits = [
     color: color-mix(in srgb, rgba(248, 246, 241, 0.9), rgba(8, 8, 8, 0.86) var(--dark-bg-progress, 0%));
   }
 
+  .success-story-results-content {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 39rem);
+    min-height: clamp(28rem, 56vh, 38rem);
+  }
+
   .success-story-results-metric {
+    position: absolute;
+    inset: 0;
     display: grid;
     align-content: start;
-    justify-self: end;
     width: min(100%, 36rem);
     min-height: clamp(18rem, 44vh, 30rem);
     padding-top: clamp(0.1rem, 1vw, 0.8rem);
+    opacity: var(--dark-bg-progress-reverse-ratio, 1);
+    transform: translateY(calc(var(--dark-bg-progress-ratio, 0) * -1.25rem));
+    transition: opacity 180ms linear;
+    pointer-events: none;
   }
 
   .success-story-results-metric strong {
@@ -1618,6 +1681,191 @@ const benefits = [
     line-height: 1.55;
     letter-spacing: 0.005em;
     color: color-mix(in srgb, rgba(248, 246, 241, 0.66), rgba(8, 8, 8, 0.62) var(--dark-bg-progress, 0%));
+  }
+
+  .success-story-results-journey {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    gap: clamp(2rem, 4vw, 3.6rem);
+    opacity: var(--dark-bg-progress-ratio, 0);
+    transform: translateY(calc(var(--dark-bg-progress-reverse-ratio, 1) * 1.25rem));
+    transition: opacity 180ms linear;
+  }
+
+  .success-story-results-text {
+    display: grid;
+    gap: clamp(1rem, 1.8vw, 1.45rem);
+    max-width: 36rem;
+  }
+
+  .success-story-results-text p {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(1rem, 1.18vw, 1.24rem);
+    font-weight: 300;
+    line-height: 1.58;
+    letter-spacing: 0.005em;
+    color: rgba(8, 8, 8, 0.68);
+  }
+
+  .success-story-results-quote {
+    position: relative;
+    display: grid;
+    gap: clamp(1.1rem, 1.8vw, 1.55rem);
+    max-width: 38rem;
+    margin: 0;
+    padding-top: clamp(1.35rem, 2.1vw, 1.9rem);
+    border-top: 1px solid rgba(167, 124, 61, 0.26);
+  }
+
+  .success-story-results-quote blockquote,
+  .success-story-results-quote p {
+    margin: 0;
+  }
+
+  .success-story-results-quote blockquote p {
+    position: relative;
+    padding-left: clamp(1.45rem, 2.2vw, 2rem);
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(1.22rem, 1.9vw, 1.72rem);
+    font-weight: 300;
+    line-height: 1.34;
+    letter-spacing: 0;
+    color: rgba(8, 8, 8, 0.84);
+  }
+
+  .success-story-results-quote blockquote p::before {
+    content: "'";
+    position: absolute;
+    left: 0;
+    top: -0.26em;
+    font-family: "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(3.6rem, 6vw, 5.6rem);
+    font-weight: 100;
+    line-height: 1;
+    color: rgba(167, 124, 61, 0.5);
+  }
+
+  .success-story-results-quote figcaption {
+    position: relative;
+    display: grid;
+    justify-items: end;
+    gap: 0.32rem;
+    min-width: min(72vw, 18rem);
+    padding-top: clamp(0.75rem, 1.2vw, 1rem);
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    text-align: right;
+  }
+
+  .success-story-results-quote figcaption::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: clamp(2.4rem, 4vw, 3.6rem);
+    height: 1px;
+    background: linear-gradient(90deg, rgba(167, 124, 61, 0.12), rgba(167, 124, 61, 0.72));
+  }
+
+  .success-story-results-author {
+    font-size: clamp(0.9rem, 1vw, 1.02rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: rgba(8, 8, 8, 0.78);
+    text-decoration: none;
+  }
+
+  .success-story-results-author:hover {
+    color: rgba(167, 124, 61, 0.9);
+  }
+
+  .success-story-results-role {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.46rem;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(0.68rem, 0.72vw, 0.76rem);
+    font-weight: 300;
+    line-height: 1.28;
+    letter-spacing: 0.035em;
+    color: rgba(8, 8, 8, 0.4);
+  }
+
+  .success-story-results-role a {
+    display: inline-grid;
+    place-items: center;
+    width: 0.72rem;
+    height: 0.72rem;
+    color: rgba(8, 8, 8, 0.28);
+    text-decoration: none;
+    transition: color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .success-story-results-role a:hover,
+  .success-story-results-role a:focus-visible {
+    color: rgba(167, 124, 61, 0.8);
+  }
+
+  .success-story-results-role svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .success-story-results-continuation {
+    position: relative;
+    z-index: 7;
+    display: grid;
+    min-height: 100vh;
+    align-items: center;
+    background: var(--moura-paper);
+    color: var(--moura-black);
+    padding: clamp(5rem, 8vw, 8rem) clamp(1.5rem, 4vw, 4.5rem);
+  }
+
+  .success-story-results-continuation-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(18rem, 0.72fr);
+    align-items: center;
+    gap: clamp(4rem, 8vw, 9rem);
+    width: 100%;
+    max-width: 92rem;
+    margin-inline: auto;
+  }
+
+  .success-story-results-continuation-copy {
+    display: grid;
+    gap: clamp(1.15rem, 1.8vw, 1.6rem);
+    width: min(100%, 41rem);
+  }
+
+  .success-story-results-continuation-shell p {
+    margin: 0;
+    font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
+    font-size: clamp(1.06rem, 1.35vw, 1.42rem);
+    font-weight: 300;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+    color: rgba(8, 8, 8, 0.66);
+  }
+
+  .success-story-results-continuation-cta {
+    display: grid;
+    justify-items: start;
+    gap: clamp(1.7rem, 3vw, 2.4rem);
+    width: min(100%, 32rem);
+    justify-self: end;
+  }
+
+  .success-story-results-continuation-cta p {
+    font-size: clamp(1.65rem, 3vw, 3.15rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: 0;
+    color: rgba(8, 8, 8, 0.86);
   }
 
   .success-story-solution {
@@ -3087,8 +3335,13 @@ const benefits = [
       line-height: 0.92;
     }
 
-    .success-story-results-metric {
+    .success-story-results-content {
       justify-self: start;
+      width: min(100%, 36rem);
+      min-height: clamp(34rem, 68vh, 43rem);
+    }
+
+    .success-story-results-metric {
       width: min(100%, 34rem);
       min-height: auto;
       padding-top: 0;
@@ -3096,6 +3349,68 @@ const benefits = [
 
     .success-story-results-metric strong {
       font-size: clamp(7rem, 34vw, 10.5rem);
+    }
+
+    .success-story-results-journey {
+      align-content: start;
+      gap: 1.75rem;
+    }
+
+    .success-story-results-text p {
+      font-size: clamp(0.98rem, 4vw, 1.12rem);
+      line-height: 1.52;
+    }
+
+    .success-story-results-quote blockquote p {
+      font-size: clamp(1.12rem, 5vw, 1.42rem);
+      line-height: 1.34;
+    }
+
+    .success-story-results-quote figcaption {
+      justify-items: start;
+      text-align: left;
+    }
+
+    .success-story-results-quote figcaption::before {
+      right: auto;
+      left: 0;
+      background: linear-gradient(90deg, rgba(167, 124, 61, 0.72), rgba(167, 124, 61, 0.12));
+    }
+
+    .success-story-results-role {
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .success-story-results-continuation {
+      min-height: auto;
+      padding-block: 5rem;
+    }
+
+    .success-story-results-continuation-shell {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      width: min(100%, 36rem);
+      margin-inline: 0;
+    }
+
+    .success-story-results-continuation-copy {
+      width: 100%;
+    }
+
+    .success-story-results-continuation-cta {
+      width: 100%;
+      justify-self: start;
+    }
+
+    .success-story-results-continuation-shell p {
+      font-size: clamp(1rem, 4.5vw, 1.18rem);
+      line-height: 1.52;
+    }
+
+    .success-story-results-continuation-cta p {
+      font-size: clamp(1.55rem, 7.2vw, 2.35rem);
+      line-height: 1.1;
     }
 
     .success-story-solution-copy p {
