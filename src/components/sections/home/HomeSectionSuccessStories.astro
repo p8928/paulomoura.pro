@@ -2,6 +2,7 @@
   <div class="success-stories-shell">
     <div data-nav-surface="dark" class="success-stories-brand" aria-label="Cliente em destaque">
       <img
+        class="success-stories-brand-logo"
         src="/images/partners/klout/logos/klout-logo_light__paulomoura-pro.webp"
         alt="Klout Seguros"
         width="839"
@@ -18,8 +19,8 @@
           “A presença ficou mais clara, confiável e alinhada ao padrão de atendimento que a Klout já entregava.”
         </blockquote>
         <p class="success-stories-author">
-          <span>Cliente Klout</span>
-          <span>Direção, Klout Seguros</span>
+          <span>Kennedy Souza</span>
+          <span>CEO, Klout Seguros</span>
         </p>
       </div>
 
@@ -54,15 +55,15 @@
     place-items: center;
     padding: clamp(6rem, 9vw, 9rem) clamp(1.5rem, 5vw, 5rem);
     background:
-      radial-gradient(circle at 24% 18%, rgba(167, 124, 61, 0.14), transparent 30%),
+      radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.055), transparent 30%),
       linear-gradient(145deg, #050505 0%, #10100f 54%, #060606 100%);
   }
 
-  .success-stories-brand img {
+  .success-stories-brand-logo {
     width: clamp(14rem, 29vw, 28rem);
     height: auto;
     max-width: min(72vw, 100%);
-    filter: drop-shadow(0 1.4rem 3rem rgba(0, 0, 0, 0.24));
+    filter: drop-shadow(0 1.1rem 2.4rem rgba(0, 0, 0, 0.22));
   }
 
   .success-stories-content {
@@ -96,9 +97,9 @@
     border-top: 1px solid rgba(8, 8, 8, 0.12);
     padding-top: clamp(1rem, 1.8vw, 1.5rem);
     font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
-    font-size: clamp(2.15rem, 4.1vw, 5rem);
+    font-size: clamp(1.85rem, 3.1vw, 3.75rem);
     font-weight: 100;
-    line-height: 1;
+    line-height: 1.05;
     letter-spacing: 0;
     color: rgba(8, 8, 8, 0.9);
   }
@@ -131,16 +132,16 @@
     gap: clamp(1.5rem, 2.4vw, 2.25rem);
     align-self: end;
     max-width: 40rem;
-    border-top: 1px solid rgba(167, 124, 61, 0.28);
+    border-top: 1px solid rgba(8, 8, 8, 0.16);
     padding-top: clamp(1.1rem, 1.8vw, 1.45rem);
   }
 
   .success-stories-summary p {
     margin: 0;
     font-family: "Neue Haas Display", "Outfit", "Avenir Next", sans-serif;
-    font-size: clamp(1.08rem, 1.45vw, 1.5rem);
+    font-size: clamp(0.98rem, 1.12vw, 1.18rem);
     font-weight: 300;
-    line-height: 1.46;
+    line-height: 1.52;
     letter-spacing: 0.01em;
     color: rgba(8, 8, 8, 0.72);
   }
@@ -173,7 +174,7 @@
 
   .success-stories-cta:hover,
   .success-stories-cta:focus-visible {
-    border-color: rgba(167, 124, 61, 0.68);
+    border-color: rgba(8, 8, 8, 0.68);
     color: rgba(8, 8, 8, 0.72);
     transform: translateY(-1px);
   }
@@ -199,8 +200,9 @@
       padding-block: 5rem;
     }
 
-    .success-stories-brand img {
+    .success-stories-brand-logo {
       width: clamp(13rem, 52vw, 22rem);
+      max-width: min(72vw, 100%);
     }
 
     .success-stories-content {
@@ -215,12 +217,13 @@
     }
 
     .success-stories-testimonial blockquote {
-      font-size: clamp(2rem, 9vw, 3.1rem);
-      line-height: 1.04;
+      font-size: clamp(1.72rem, 7.4vw, 2.55rem);
+      line-height: 1.08;
     }
 
     .success-stories-summary p {
-      font-size: 1.02rem;
+      font-size: clamp(0.98rem, 4vw, 1.14rem);
+      line-height: 1.52;
     }
 
     .success-stories-cta {
