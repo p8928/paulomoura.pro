@@ -516,7 +516,7 @@ export const GET = () =>
             grid-template-rows: auto auto auto;
             align-content: center;
             gap: clamp(1.25rem, 3.8vw, 2rem);
-            padding: clamp(5.5rem, 12vw, 6.5rem) clamp(1.25rem, 5vw, 2.5rem) clamp(4.75rem, 10vw, 5.75rem);
+            padding: clamp(5.5rem, 12vw, 6.5rem) clamp(1.25rem, 5vw, 2.5rem) clamp(7.25rem, 16vw, 8.5rem);
           }
 
           .klout-comparison-shot {
@@ -565,7 +565,30 @@ export const GET = () =>
           }
 
           .klout-pagespeed-board {
-            width: min(100%, 24rem);
+            width: min(78vw, 17rem);
+          }
+
+          .klout-pagespeed-score {
+            gap: 0.48rem;
+          }
+
+          .klout-pagespeed-ring {
+            --score-ring-size: clamp(3rem, 14vw, 4.1rem);
+          }
+
+          .klout-pagespeed-ring strong {
+            font-size: clamp(1rem, 4.4vw, 1.35rem);
+          }
+
+          .klout-pagespeed-score span {
+            max-width: 5.8rem;
+            font-size: clamp(0.5rem, 1.55vw, 0.58rem);
+            letter-spacing: 0.14em;
+          }
+
+          .klout-pagespeed-core {
+            font-size: clamp(0.52rem, 1.7vw, 0.62rem);
+            letter-spacing: 0.16em;
           }
         }
       </style>

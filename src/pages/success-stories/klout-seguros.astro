@@ -56,6 +56,19 @@ const benefits = [
 
       if (!(stack instanceof HTMLElement)) return;
 
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        stack.style.setProperty('--challenge-cac-slide-x', '0%');
+        stack.style.setProperty('--challenge-blank-slide-x', '0%');
+        stack.style.setProperty('--challenge-solution-slide-y', '0%');
+        stack.style.setProperty('--solution-screen-y', '0%');
+        stack.style.setProperty('--dark-slide-y', '0%');
+        stack.style.setProperty('--dark-bg-progress', '100%');
+        stack.style.setProperty('--dark-bg-progress-ratio', '1');
+        stack.style.setProperty('--dark-bg-progress-reverse-ratio', '0');
+        window.dispatchEvent(new CustomEvent('moura:nav-surface-progress', { detail: 1 }));
+        return;
+      }
+
       const update = () => {
         const rect = stack.getBoundingClientRect();
         const totalScrollable = Math.max(rect.height - window.innerHeight, 1);
@@ -659,6 +672,19 @@ const benefits = [
       const activateChallengeSlide = () => {
         const stack = document.querySelector('.success-story-challenge-stack');
         if (!(stack instanceof HTMLElement)) return;
+
+        if (window.matchMedia('(max-width: 760px)').matches) {
+          stack.style.setProperty('--challenge-cac-slide-x', '0%');
+          stack.style.setProperty('--challenge-blank-slide-x', '0%');
+          stack.style.setProperty('--challenge-solution-slide-y', '0%');
+          stack.style.setProperty('--solution-screen-y', '0%');
+          stack.style.setProperty('--dark-slide-y', '0%');
+          stack.style.setProperty('--dark-bg-progress', '100%');
+          stack.style.setProperty('--dark-bg-progress-ratio', '1');
+          stack.style.setProperty('--dark-bg-progress-reverse-ratio', '0');
+          window.dispatchEvent(new CustomEvent('moura:nav-surface-progress', { detail: 1 }));
+          return;
+        }
 
         const update = () => {
           const rect = stack.getBoundingClientRect();
@@ -3846,6 +3872,139 @@ const benefits = [
       justify-self: start;
       order: 3;
       margin: 2.5rem 0 0 clamp(1.5rem, 4vw, 4.5rem);
+    }
+
+    .success-story-cac-slide,
+    .success-story-cac-slide--blank,
+    .success-story-validation-system,
+    .success-story-knowledge-graph,
+    .success-story-challenge-art {
+      display: none !important;
+    }
+
+    .success-story-hero-brand,
+    .success-story-context-top,
+    .success-story-context-body,
+    .success-story-next-copy,
+    .success-story-process-copy,
+    .success-story-challenge-copy,
+    .success-story-solution-copy,
+    .success-story-results-text,
+    .success-story-results-copy,
+    .success-story-results-continuation-shell {
+      text-align: left;
+    }
+
+    .success-story-context-shield,
+    .success-story-bridge-image,
+    .success-story-site-comparison,
+    .success-story-aeo-response {
+      justify-self: center;
+      margin-inline: auto;
+    }
+
+    .success-story-context-shield {
+      width: clamp(2.4rem, 12vw, 3.4rem);
+    }
+
+    .success-story-bridge-image {
+      display: none !important;
+    }
+
+    .success-story-site-comparison {
+      width: min(100%, 24rem);
+    }
+
+    .success-story-site-frame {
+      min-height: 15.5rem;
+    }
+
+    .success-story-aeo-response {
+      width: min(100%, 23rem);
+    }
+
+    .success-story-solution-track {
+      gap: 5rem;
+      width: 100%;
+    }
+
+    .success-story-solution-screen,
+    .success-story-solution-screen--comparison,
+    .success-story-solution-screen--aeo {
+      display: grid;
+      justify-items: center;
+      width: 100%;
+    }
+
+    .success-story-solution-shell,
+    .success-story-solution-comparison-shell,
+    .success-story-solution-aeo-shell {
+      width: min(100%, 39rem);
+      margin-inline: auto;
+    }
+
+    .success-story-dark {
+      background: var(--moura-paper) !important;
+      color: var(--moura-black);
+      padding: 5.25rem clamp(1.5rem, 4vw, 4.5rem);
+    }
+
+    .success-story-dark h2 {
+      color: rgba(8, 8, 8, 0.88) !important;
+      font-size: clamp(3rem, 15vw, 4.8rem);
+    }
+
+    .success-story-results-content {
+      position: static;
+      display: grid;
+      gap: 3rem;
+      width: min(100%, 36rem);
+      min-height: auto;
+      justify-self: start;
+    }
+
+    .success-story-results-metric,
+    .success-story-results-journey {
+      position: static;
+      inset: auto;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none;
+      pointer-events: auto;
+    }
+
+    .success-story-results-metric {
+      min-height: auto;
+      width: 100%;
+    }
+
+    .success-story-results-metric strong {
+      font-size: clamp(4.6rem, 23vw, 7.2rem);
+      filter: none;
+    }
+
+    .success-story-results-metric span,
+    .success-story-results-copy p,
+    .success-story-results-text p,
+    .success-story-results-quote blockquote p,
+    .success-story-results-role {
+      color: rgba(8, 8, 8, 0.66) !important;
+    }
+
+    .success-story-results-copy {
+      border-top-color: rgba(8, 8, 8, 0.16) !important;
+    }
+
+    .success-story-results-quote {
+      border-top-color: rgba(8, 8, 8, 0.16);
+    }
+
+    .success-story-results-quote blockquote p::before {
+      color: rgba(8, 8, 8, 0.28);
+    }
+
+    .success-story-results-quote figcaption::before {
+      background: linear-gradient(90deg, rgba(8, 8, 8, 0.42), rgba(8, 8, 8, 0.08));
     }
   }
 </style>
