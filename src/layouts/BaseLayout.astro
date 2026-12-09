@@ -76,7 +76,10 @@ const schemaGraph = createBaseSchemaGraph({
     <CookieConsent />
     <script>
       import { initializeAttribution } from '@scripts/attribution';
+      import { iniciarMedicao } from '@scripts/medicao';
       initializeAttribution();
+      /* Medição própria, lida no M-Intel (ver src/scripts/medicao.ts). */
+      iniciarMedicao();
     </script>
   </body>
 </html>

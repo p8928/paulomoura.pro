@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { createApplicationId, readAttribution, type AttributionRecord } from '@scripts/attribution';
+  import { medirEtapa, medirVolta } from '@scripts/medicao';
   type FormData = {
     firstName: string;
     lastName: string;
@@ -125,6 +126,9 @@
   ];
 
   let current = $state(0);
+  /* Nome de cada etapa na medição (M-Intel). A primeira tela é `inicio`: quem só abriu não
+     começou a candidatura. */
+  const etapasMedidas = ['inicio', 'empresa', 'momento', 'motivo', 'revisao'];
   let touched = $state(false);
   const formspreeEndpoint = 'https://formspree.io/f/meewojoa';
   const localDashboardEndpoint = 'http://127.0.0.1:4181/api/applications';
@@ -161,6 +165,7 @@
   const submittedLabel = $derived(submittedAt || 'Agora');
 
   onMount(() => {
+    medirEtapa('inicio');
     const handleKeydown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing) return;
 
@@ -252,11 +257,14 @@
   function next() {
     touched = true;
     if (!canContinue) return;
+    const antes = current;
     current = Math.min(current + 1, steps.length - 1);
     touched = false;
+    if (current !== antes) medirEtapa(etapasMedidas[current]);
   }
 
   function back() {
+    if (current > 0) medirVolta();
     current = Math.max(current - 1, 0);
     touched = false;
   }
@@ -449,6 +457,7 @@
 
       submitted = true;
       touched = false;
+      medirEtapa('envio');
     } catch {
       submitError = 'Não foi possível enviar a candidatura agora. Verifique a conexão e tente novamente.';
     } finally {
