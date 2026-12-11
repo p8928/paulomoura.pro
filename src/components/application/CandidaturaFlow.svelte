@@ -130,7 +130,10 @@
      começou a candidatura. */
   const etapasMedidas = ['inicio', 'empresa', 'momento', 'motivo', 'revisao'];
   let touched = $state(false);
-  const formspreeEndpoint = 'https://formspree.io/f/meewojoa';
+  // Envio (Paulo, 10/12): para o M-Intel, na Central da Stande, aba Formulários (repositório v72,
+  // server/formularios-do-site.ts), no lugar do Formspree. O endpoint só aceita a origem
+  // paulomoura.pro; no localhost o envio vai para o painel local de candidaturas (tools/candidaturas).
+  const mIntelEndpoint = 'https://stande.com.br/api/formularios/candidatura';
   const localDashboardEndpoint = 'http://127.0.0.1:4181/api/applications';
 
   let submitted = $state(false);
@@ -320,8 +323,8 @@
   }
 
   function getSubmissionEndpoint() {
-    if (typeof window === 'undefined') return formspreeEndpoint;
-    return ['localhost', '127.0.0.1'].includes(window.location.hostname) ? localDashboardEndpoint : formspreeEndpoint;
+    if (typeof window === 'undefined') return mIntelEndpoint;
+    return ['localhost', '127.0.0.1'].includes(window.location.hostname) ? localDashboardEndpoint : mIntelEndpoint;
   }
 
   function buildEmailBody(submissionId = '', attribution: AttributionRecord | null = null, submittedAt = '') {
@@ -413,6 +416,8 @@
       reasons: form.reasons.join(', '),
       context: form.context || 'Não informado',
       message: summary,
+      pagina: window.location.pathname,
+      _gotcha: botField,
       submittedAt: now.toISOString(),
     };
 
@@ -427,6 +432,11 @@
         },
         body: JSON.stringify(payload),
       });
+
+      if (response.status === 422) {
+        submitError = 'Confira o e-mail, o telefone com DDD, o CNPJ e o site, e envie de novo.';
+        return;
+      }
 
       if (!response.ok) {
         throw new Error('O endpoint recusou o envio.');
