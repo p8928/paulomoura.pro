@@ -8,7 +8,7 @@ const sections = [
   {
     title: 'Quem controla os dados',
     body: [
-      'Esta Política de Privacidade descreve como Paulo Moura trata dados pessoais coletados neste site, especialmente em formulários de candidatura, contato e interações relacionadas aos serviços M-Signature, M-Direction e metodologia Brand-Driven.',
+      'Esta Política de Privacidade descreve como Paulo Moura trata dados pessoais coletados neste site, especialmente em formulários de candidatura, contato, pedido de materiais e interações relacionadas aos serviços M-Signature, M-Direction e metodologia Brand-Driven.',
       'Para assuntos de privacidade, solicitações de acesso, correção ou exclusão de dados, o contato é contato@paulomoura.pro.',
     ],
   },
@@ -16,6 +16,7 @@ const sections = [
     title: 'Dados coletados',
     body: [
       'Quando você envia uma candidatura ou entra em contato, podemos coletar dados como nome, sobrenome, empresa, e-mail, telefone, CNPJ, site, indústria, faixa de orçamento, canal de aquisição, urgência, motivos da candidatura e contexto informado livremente por você.',
+      'Quando você pede um material (guia ou roteiro em PDF), coletamos nome, e-mail e, se você informar, empresa e cargo, além de qual material foi pedido.',
       'Também podemos coletar dados técnicos de navegação em formato agregado ou limitado, como páginas visitadas, origem de acesso, dispositivo, navegador, país ou métricas gerais de uso, conforme as ferramentas ativadas no site.',
       'Quando houver consentimento para atribuição de campanha, também poderão ser registrados parâmetros UTM, landing inicial, referência de origem, identificadores de clique fornecidos pela plataforma de anúncios e identificadores anônimos de visitante e candidatura.',
     ],
@@ -25,6 +26,7 @@ const sections = [
     items: [
       'Avaliar candidaturas e aderência aos serviços oferecidos.',
       'Responder contatos e dar continuidade a conversas comerciais iniciadas pelo próprio usuário.',
+      'Entregar os materiais pedidos e fazer um contato sobre eles.',
       'Organizar diagnóstico, proposta, atendimento e histórico mínimo de relacionamento.',
       'Medir desempenho do site, entender navegação e melhorar clareza, conteúdo e experiência.',
       'Relacionar campanhas consentidas a candidaturas e avaliar a qualidade comercial das origens de aquisição.',
@@ -36,10 +38,11 @@ const sections = [
     title: 'Ferramentas de terceiros',
     body: [
       'O site utiliza prestadores de serviço para operar formulários, infraestrutura, segurança, e-mail e medição básica de navegação. Esses fornecedores atuam conforme suas próprias políticas, contratos e configurações técnicas.',
-      'A candidatura é enviada à Stande (stande.com.br), que a guarda para Paulo Moura. O site poderá utilizar Cloudflare Web Analytics para métricas agregadas, armazenamento local first-party para atribuição consentida e a Google tag para mensuração de campanhas do Google Ads. A personalização de anúncios e o remarketing não estão habilitados.',
+      'A candidatura e o pedido de materiais são enviados à Stande (stande.com.br), que os guarda para Paulo Moura. O site poderá utilizar Cloudflare Web Analytics para métricas agregadas, armazenamento local first-party para atribuição consentida e a Google tag para mensuração de campanhas do Google Ads. A personalização de anúncios e o remarketing não estão habilitados.',
     ],
     items: [
       'Stande (stande.com.br), na Cloudflare: recebimento e guarda da candidatura (os dados descritos acima, a página do envio e, quando você autorizou a atribuição, a origem da visita, as UTMs e os identificadores de clique). O endereço IP não é guardado, só um código derivado dele, usado para limitar envios repetidos. Cada candidatura fica até 12 meses e depois é apagada.',
+      'Stande (stande.com.br), na Cloudflare: recebimento e guarda do pedido de material (nome, e-mail, empresa e cargo quando informados, o material pedido e a página do envio) e entrega do PDF por um link que vale 24 horas. O endereço IP não é guardado, só um código derivado dele, usado para limitar envios repetidos. Cada pedido fica até 12 meses e depois é apagado.',
       'Cloudflare Web Analytics: medição agregada de tráfego e desempenho de páginas, se ativado.',
       'Medição própria: páginas vistas, origem da visita, aparelho, etapas da candidatura e desempenho, sem cookie e sem guardar o endereço IP, processada na infraestrutura da Stande (stande.com.br). Com o aceite da categoria Analytics, também a posição dos cliques e trechos selecionados ou copiados, ligados a um código aleatório deste navegador. Registros por visita ficam 90 dias.',
       'Atribuição first-party: armazenamento local temporário de origem, landing, UTMs e identificadores de clique quando autorizado.',
@@ -51,7 +54,7 @@ const sections = [
     title: 'Base legal e retenção',
     body: [
       'O tratamento pode ocorrer com base em execução de procedimentos preliminares a contrato, legítimo interesse, consentimento quando necessário, cumprimento de obrigação legal ou exercício regular de direitos, conforme o contexto.',
-      'Dados de candidatura e contato são mantidos pelo tempo necessário para avaliação, relacionamento comercial, defesa de interesses legítimos e cumprimento de obrigações aplicáveis. Quando não forem mais necessários, poderão ser excluídos, anonimizados ou mantidos apenas quando houver justificativa legal.',
+      'Dados de candidatura, contato e pedido de materiais são mantidos pelo tempo necessário para avaliação, relacionamento comercial, defesa de interesses legítimos e cumprimento de obrigações aplicáveis. Quando não forem mais necessários, poderão ser excluídos, anonimizados ou mantidos apenas quando houver justificativa legal.',
     ],
   },
   {
@@ -88,7 +91,7 @@ const sections = [
     kicker="Privacidade"
     title="Política de Privacidade."
     summary="Documento sobre coleta, uso, compartilhamento e retenção de dados pessoais em candidaturas, contato e navegação no site."
-    updatedAt="10/12/2026"
+    updatedAt="11/12/2026"
     sections={sections}
   />
   <SiteFooter />

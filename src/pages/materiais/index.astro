@@ -1,0 +1,170 @@
+---
+/* Lista dos materiais ricos (src/content/materiais, publicados pelo M-Intel). Cada um tem a
+   própria página, com o formulário que entrega o PDF (pages/materiais/[slug].astro). */
+import { getCollection } from 'astro:content';
+import HeroNavigation from '@components/navigation/HeroNavigation.svelte';
+import SiteFooter from '@components/site/SiteFooter.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const materiais = (await getCollection('materiais'))
+  .filter((m) => !m.data.draft)
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+---
+
+<BaseLayout title="Materiais" description="Guias e roteiros em PDF de Paulo Moura sobre marca, presença digital e busca." canonicalPath="/materiais" schemaPageType="CollectionPage" showChrome={false}>
+  <script>
+    import '@scripts/lenis';
+  </script>
+
+  <HeroNavigation client:load />
+
+  <main class="materiais-page">
+    <section class="materiais-hero" data-nav-surface="dark" aria-labelledby="materiais-title">
+      <div class="materiais-shell">
+        <p class="materiais-kicker">Materiais · PDF</p>
+        <h1 id="materiais-title">Materiais</h1>
+        <p class="materiais-intro">Guias e roteiros para revisar marca, presença digital e busca com calma, no seu tempo.</p>
+      </div>
+    </section>
+
+    <section class="materiais-list" data-nav-surface="light" aria-label="Lista de materiais">
+      <div class="materiais-shell">
+        {materiais.length === 0 ? (
+          <p class="materiais-empty">Os primeiros materiais estão em preparação.</p>
+        ) : (
+          <ul class="materiais-grid">
+            {materiais.map((m) => (
+              <li>
+                <a class="materiais-card" href={`/materiais/${m.id}`}>
+                  {m.data.cover && <img src={m.data.cover} alt={m.data.coverAlt ?? ''} loading="lazy" decoding="async" />}
+                  <span class="materiais-card-kicker">PDF</span>
+                  <span class="materiais-card-title">{m.data.title}</span>
+                  <span class="materiais-card-text">{m.data.description}</span>
+                  <span class="materiais-card-cta">Receber o material</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .materiais-page {
+    overflow: hidden;
+    background: var(--moura-paper);
+    color: var(--moura-ink);
+  }
+
+  .materiais-shell {
+    width: min(100% - 2rem, 1180px);
+    margin: 0 auto;
+  }
+
+  .materiais-kicker,
+  .materiais-card-kicker {
+    font-family: "JetBrains Mono", "SFMono-Regular", "Consolas", monospace;
+    color: var(--moura-gold);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .materiais-kicker {
+    margin: 0;
+  }
+
+  .materiais-hero {
+    padding: clamp(8rem, 14vw, 11rem) 0 clamp(4rem, 7vw, 6rem);
+    background:
+      radial-gradient(circle at 18% 18%, rgba(167, 124, 61, 0.14), transparent 32%),
+      linear-gradient(135deg, #060606 0%, #111 48%, #070707 100%);
+    color: var(--moura-ivory);
+  }
+
+  .materiais-hero h1 {
+    margin: 1.35rem 0 0;
+    font-size: clamp(3.4rem, 8vw, 8rem);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.07em;
+  }
+
+  .materiais-intro {
+    max-width: 620px;
+    margin: 1.8rem 0 0;
+    color: rgba(244, 239, 231, 0.78);
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .materiais-list {
+    padding: clamp(4rem, 8vw, 7rem) 0 clamp(6rem, 10vw, 10rem);
+  }
+
+  .materiais-empty {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 300;
+  }
+
+  .materiais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .materiais-card {
+    display: grid;
+    gap: 0.9rem;
+    height: 100%;
+    padding: clamp(1.4rem, 2.4vw, 2rem);
+    border-top: 1px solid rgba(17, 17, 17, 0.18);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 220ms ease;
+  }
+
+  .materiais-card:hover {
+    border-top-color: var(--moura-gold);
+  }
+
+  .materiais-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .materiais-card-title {
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+
+  .materiais-card-text {
+    color: rgba(17, 17, 17, 0.7);
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  .materiais-card-cta {
+    align-self: end;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--moura-gold);
+    text-underline-offset: 0.3em;
+  }
+</style>

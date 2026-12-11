@@ -33,4 +33,19 @@ const segments = defineCollection({
   }),
 });
 
-export const collections = { editorial, segments };
+/* Materiais ricos: a página de cada um (o PDF não fica no site). Escritos e publicados pelo
+   M-Intel, que grava aqui com commit; o formulário da página manda nome e e-mail à Stande, que
+   devolve o link do PDF. */
+const materiais = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/materiais' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    publishedAt: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { editorial, segments, materiais };
