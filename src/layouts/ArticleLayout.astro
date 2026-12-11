@@ -617,6 +617,20 @@ const formatDate = (date: Date) =>
     margin-top: 1.65rem;
   }
 
+  /* Imagem no texto (o M-Intel grava como ![descrição](/images/editorial/…)): ocupa a coluna
+     do texto, nunca passa da tela e ganha mais ar em volta que um parágrafo. */
+  .article-content :global(img) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+
+  .article-content :global(p:has(> img:only-child)) {
+    margin-block: clamp(2.2rem, 4vw, 3.4rem);
+  }
+
   .article-content :global(h2) {
     margin: clamp(3.5rem, 6vw, 5.5rem) 0 1.35rem;
     padding-top: 1.25rem;
