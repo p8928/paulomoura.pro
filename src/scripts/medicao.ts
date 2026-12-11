@@ -1,5 +1,5 @@
-/* Medição própria do paulomoura.pro, lida no M-Intel (o Room do paulomoura.pro, na Central da
-   Stande). Manda páginas vistas e eventos para o coletor da Stande (stande.com.br/api/medir),
+/* Medição própria do paulomoura.pro, lida no M-Intel. Manda páginas vistas e eventos para o
+   coletor (api.paulomoura.pro/medir, repassado ao M-Intel: ver cloudflare/api/),
    que reconhece o site pela origem do pedido e confere tudo de novo antes de gravar.
 
    Sem cookie. A visita é um código aleatório guardado na memória da aba (sessionStorage),
@@ -27,7 +27,7 @@
    posição de cada clique, para o mapa de calor, e o trecho selecionado ou copiado. Não há
    gravação de sessão no paulomoura.pro. */
 
-const COLETOR = 'https://stande.com.br/api/medir';
+const COLETOR = 'https://api.paulomoura.pro/medir';
 const HOSTS = new Set(['paulomoura.pro', 'www.paulomoura.pro']);
 const CHAVE_DA_VISITA = 'moura:visita';
 const CHAVE_DA_ORIGEM = 'moura:origem';

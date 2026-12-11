@@ -1,7 +1,7 @@
 ---
 /* Página de um material rico. O texto vem de src/content/materiais (escrito e publicado pelo
-   M-Intel). O PDF não fica no site: o formulário manda nome e e-mail à Stande
-   (stande.com.br/api/formularios/material), que guarda o pedido para Paulo Moura e devolve um
+   M-Intel). O PDF não fica no site: o formulário manda nome e e-mail ao M-Intel
+   (api.paulomoura.pro/formularios/material, ver cloudflare/api/), que guarda o pedido e devolve um
    link do PDF que vale 24 horas. */
 import { getCollection, render } from 'astro:content';
 import HeroNavigation from '@components/navigation/HeroNavigation.svelte';
@@ -89,7 +89,7 @@ const { title, description, cover, coverAlt } = material.data;
   <SiteFooter />
 
   <script>
-    const ENDPOINT = 'https://stande.com.br/api/formularios/material';
+    const ENDPOINT = 'https://api.paulomoura.pro/formularios/material';
     const form = document.querySelector<HTMLFormElement>('[data-material-form]');
     const status = document.querySelector<HTMLElement>('[data-material-status]');
     const feito = document.querySelector<HTMLElement>('[data-material-done]');

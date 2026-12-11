@@ -34,7 +34,7 @@ const segments = defineCollection({
 });
 
 /* Materiais ricos: a página de cada um (o PDF não fica no site). Escritos e publicados pelo
-   M-Intel, que grava aqui com commit; o formulário da página manda nome e e-mail à Stande, que
+   M-Intel, que grava aqui com commit; o formulário da página manda nome e e-mail ao M-Intel (api.paulomoura.pro), que
    devolve o link do PDF. */
 const materiais = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/materiais' }),

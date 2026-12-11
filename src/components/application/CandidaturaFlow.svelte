@@ -130,10 +130,10 @@
      começou a candidatura. */
   const etapasMedidas = ['inicio', 'empresa', 'momento', 'motivo', 'revisao'];
   let touched = $state(false);
-  // Envio (Paulo, 10/12): para o M-Intel, na Central da Stande, aba Formulários (repositório v72,
+  // Envio (Paulo, 10/12): para o M-Intel (api.paulomoura.pro, cloudflare/api/), aba Formulários (repositório v72,
   // server/formularios-do-site.ts), no lugar do Formspree. O endpoint só aceita a origem
   // paulomoura.pro; no localhost o envio vai para o painel local de candidaturas (tools/candidaturas).
-  const mIntelEndpoint = 'https://stande.com.br/api/formularios/candidatura';
+  const mIntelEndpoint = 'https://api.paulomoura.pro/formularios/candidatura';
   const localDashboardEndpoint = 'http://127.0.0.1:4181/api/applications';
 
   let submitted = $state(false);

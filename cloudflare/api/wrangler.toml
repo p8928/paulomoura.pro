@@ -1,0 +1,15 @@
+# api.paulomoura.pro: formulários, medição e materiais do site, repassados ao Worker do M-Intel.
+# Ver worker.mjs. Publicar com o login do wrangler na conta do paulomoura.pro, de dentro desta pasta:
+#   npx wrangler deploy
+# A chave (a mesma do M_INTEL_REPASSE do Worker do M-Intel), uma vez:
+#   npx wrangler secret put CHAVE
+name = "paulomoura-api"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "api.paulomoura.pro", custom_domain = true }]
+
+[vars]
+# Worker do M-Intel (conta stande-account).
+ORIGEM = "https://stande.stande-account.workers.dev"
